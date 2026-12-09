@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي التبريد الإشعاعي الطبقي للخزانات (PDRC) | مسبار طويق</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #1e293b;
+            border-radius: 16px;
+            border: 1px solid #334155;
+            margin-bottom: 25px;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+        header h1 { color: #38bdf8; font-size: 1.7rem; margin-bottom: 8px; }
+        header p { color: #94a3b8; font-size: 0.95rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+        .metric-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+        }
+        .metric-title { color: #94a3b8; font-size: 0.88rem; margin-bottom: 8px; }
+        .metric-value { font-size: 1.85rem; font-weight: bold; color: #38bdf8; }
+        .metric-value.green { color: #10b981; }
+        .metric-value.hot { color: #f43f5e; }
+        .specs-box {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+        }
+        .specs-box h3 { color: #10b981; margin-top: 0; margin-bottom: 10px; font-size: 1.1rem; }
+        .specs-box ul { margin: 0; padding-right: 20px; }
+        .specs-box li { margin-bottom: 6px; }
+        .control-panel {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 70px;
+        }
+        .slider-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #cbd5e1; }
+        input[type="range"] { width: 100%; accent-color: #10b981; cursor: pointer; }
+        .toggle-btn {
+            width: 100%;
+            padding: 14px;
+            background: #10b981;
+            color: #0b1120;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .toggle-btn.off { background: #475569; color: #f8fafc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">نموذج منفعة (Utility Model) — مرجع MT-SAIP-UM-02</span>
+            <h1>محاكي نظام التبريد الإشعاعي الطبقي للخزانات (PDRC)</h1>
+            <p>تجهيز لاحق غير إتلافي (Retrofit Drop-in Assembly) لتبريد الطبقة السفلية المعزولة بالطاقة الشمسية</p>
+        </header>
+
+        <div class="grid">
+            <div class="metric-card">
+                <div class="metric-title">حرارة الجو الخارجي والطبقة العلوية</div>
+                <div class="metric-value hot" id="ambientTemp">48.0 °C</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">حرارة الطبقة السفلية المعزولة (220 لتر)</div>
+                <div class="metric-value green" id="waterTemp">25.4 °C</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">قدرة المضخة الشمسية (DC Pump)</div>
+                <div class="metric-value" id="solarPower">18 W</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">الطول الموجي للإشعاع الحراري</div>
+                <div class="metric-value green">8–13 μm</div>
+            </div>
+        </div>
+
+        <div class="specs-box">
+            <h3>عناصر الحماية الهندسية المدمجة في المحاكاة:</h3>
+            <ul>
+                <li><strong>حاجز العزل الطبقي القابل للطي:</strong> يعبر فتحة الصيانة (45–50 سم) وينفرد بقطر (1.1–1.4 م) لعزل 220 لتراً في القاع.</li>
+                <li><strong>طوق التوصيل العلوي غير الإتلافي:</strong> تثبيت علوي للأنابيب والمستشعرات دون أي ثقب أو لحام لجسم الخزان.</li>
+                <li><strong>حلقة التدوير الإشعاعية المغلقة:</strong> تبريد مستمر للطبقة السفلية عبر غشاء PDRC انتقائي ومضخة شمسية (15W–20W).</li>
+            </ul>
+        </div>
+
+        <div class="control-panel">
+            <div class="slider-group">
+                <label for="tempSlider">محاكاة درجة حرارة الصيف الخارجية: <span id="sliderLabel">48</span> °C</label>
+                <input type="range" id="tempSlider" min="32" max="54" value="48">
+            </div>
+            <button id="systemToggle" class="toggle-btn">حالة حاجز العزل وحلقة التبريد الإشعاعي: نشط</button>
+        </div>
+    </div>
+
+    <a href="index.html" style="position:fixed; bottom:20px; left:20px; background:#0284c7; color:#fff; padding:10px 18px; border-radius:30px; text-decoration:none; font-family:sans-serif; font-weight:bold; font-size:14px; box-shadow:0 4px 12px rgba(0,0,0,0.4); z-index:9999;">🏠 البوابة الرئيسية</a>
+
+    <script>
+        const slider = document.getElementById('tempSlider');
+        const sliderLabel = document.getElementById('sliderLabel');
+        const ambientTemp = document.getElementById('ambientTemp');
+        const waterTemp = document.getElementById('waterTemp');
+        const solarPower = document.getElementById('solarPower');
+        const toggleBtn = document.getElementById('systemToggle');
+        let isCoolingActive = true;
+
+        function updateSimulation() {
+            const extTemp = parseInt(slider.value);
+            sliderLabel.textContent = extTemp;
+            ambientTemp.textContent = `${extTemp.toFixed(1)} °C`;
+
+            const pumpWatts = isCoolingActive ? Math.min(20, Math.max(15, Math.round(15 + (extTemp - 32) * 0.22))) : 0;
+            solarPower.textContent = `${pumpWatts} W`;
+
+            if (isCoolingActive) {
+                const bottomLayerTemp = (22.5 + (extTemp - 32) * 0.18).toFixed(1);
+                waterTemp.textContent = `${bottomLayerTemp} °C`;
+                waterTemp.className = "metric-value green";
+            } else {
+                const uninsulatedTemp = (extTemp - 1.5).toFixed(1);
+                waterTemp.textContent = `${uninsulatedTemp} °C`;
+                waterTemp.className = "metric-value hot";
+            }
+        }
+
+        slider.addEventListener('input', updateSimulation);
+        toggleBtn.addEventListener('click', () => {
+            isCoolingActive = !isCoolingActive;
+            if (isCoolingActive) {
+                toggleBtn.textContent = "حالة حاجز العزل وحلقة التبريد الإشعاعي: نشط";
+                toggleBtn.classList.remove("off");
+            } else {
+                toggleBtn.textContent = "حالة حاجز العزل وحلقة التبريد الإشعاعي: متوقف (اختلاط طبقي)";
+                toggleBtn.classList.add("off");
+            }
+            updateSimulation();
+        });
+    </script>
+</body>
+</html>
