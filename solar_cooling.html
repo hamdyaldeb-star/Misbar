@@ -97,84 +97,87 @@ input[type=range]{width:100%;accent-color:var(--primary);cursor:pointer}
 <a href="index.html" style="position:fixed;bottom:18px;left:18px;background:#0284c7;color:#fff;padding:10px 18px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:13px;box-shadow:0 4px 14px rgba(2,132,199,0.35);z-index:99">🏠 البوابة الرئيسية</a>
 
 <script>
-const cvs=document.getElementById('cadCanvas'),ctx=cvs.getContext('2d');
-let tilt=26,targetTilt=26,baffleOpen=true,pumpOn=true,ambTemp=48,solarIrr=920;
-let baffleFactor=1,t=0,dragY=null;
+const cvs = document.getElementById('cadCanvas');
+const ctx = cvs.getContext('2d');
+let tilt = 26, targetTilt = 26, baffleOpen = true, pumpOn = true, ambTemp = 48, solarIrr = 920;
+let baffleFactor = 1, t = 0, dragY = null;
 
-cvs.addEventListener('pointerdown',e=>{dragY=e.clientY;});
-window.addEventListener('pointermove',e=>{
-if(dragY!==null){
-const dy=e.clientY-dragY;
-targetTilt=Math.max(2,Math.min(42,targetTilt+dy*0.25));
-dragY=e.clientY;
-updateButtons();
-}
+cvs.addEventListener('pointerdown', function(e) { dragY = e.clientY; });
+window.addEventListener('pointermove', function(e) {
+    if (dragY !== null) {
+        const dy = e.clientY - dragY;
+        targetTilt = Math.max(2, Math.min(42, targetTilt + dy * 0.25));
+        dragY = e.clientY;
+        updateButtons();
+    }
 });
-window.addEventListener('pointerup',()=>{dragY=null;});
+window.addEventListener('pointerup', function() { dragY = null; });
 
-function setTilt(val){targetTilt=val;updateButtons();}
-function updateButtons(){
-document.getElementById('v3d').classList.toggle('active',targetTilt>20);
-document.getElementById('vIso').classList.toggle('active',targetTilt>8&&targetTilt<=20);
-document.getElementById('v2d').classList.toggle('active',targetTilt<=8);
+function setTilt(val) {
+    targetTilt = val;
+    updateButtons();
 }
 
-function toggleBaffle(){
-baffleOpen=!baffleOpen;
-const b=document.getElementById('btnBaffle');
-b.classList.toggle('off',!baffleOpen);
-document.getElementById('stBaffle').textContent=baffleOpen?'مفرود (1.3m)':'مطوي (45cm)';
-calcPhysics();
+function updateButtons() {
+    document.getElementById('v3d').classList.toggle('active', targetTilt > 20);
+    document.getElementById('vIso').classList.toggle('active', targetTilt > 8 && targetTilt <= 20);
+    document.getElementById('v2d').classList.toggle('active', targetTilt <= 8);
 }
 
-function togglePump(){
-pumpOn=!pumpOn;
-const p=document.getElementById('btnPump');
-p.classList.toggle('off',!pumpOn);
-calcPhysics();
+function toggleBaffle() {
+    baffleOpen = !baffleOpen;
+    const b = document.getElementById('btnBaffle');
+    b.classList.toggle('off', !baffleOpen);
+    document.getElementById('stBaffle').textContent = baffleOpen ? 'مفرود (1.3m)' : 'مطوي (45cm)';
+    calcPhysics();
 }
 
-document.getElementById('rngTemp').oninput=function(){ambTemp=parseInt(this.value);document.getElementById('lblTemp').textContent=ambTemp+' °C';calcPhysics();};
-document.getElementById('rngSun').oninput=function(){solarIrr=parseInt(this.value);document.getElementById('lblSun').textContent=solarIrr+' W/m²';calcPhysics();};
-
-function calcPhysics(){
-const sunGain=(solarIrr/1000)*2.5;
-const topWater=(ambTemp-2.5+sunGain).toFixed(1);
-const pumpW=pumpOn?Math.min(20,Math.max(15,Math.round(14+(solarIrr/1100)*6))):0;
-document.getElementById('stPump').textContent=pumpOn?`نشطة (${pumpW}W)`:'متوقفة';
-
-let botWater,radNet,msg;
-if(baffleOpen && pumpOn){
-botWater=(21.8+(ambTemp-32)*0.16).toFixed(1);
-radNet=Math.round(85+(ambTemp-32)*0.7);
-msg="كفاءة قصوى: حاجز العزل المرن يعزل قاع الخزان تماماً، وحلقة التدوير الإشعاعية تحافظ على برودة 220 لتراً طوال الذروة.";
-}else if(!baffleOpen && pumpOn){
-botWater=(parseFloat(topWater)-5.2).toFixed(1);
-radNet=Math.round(70+(ambTemp-32)*0.5);
-msg="تنبيه هندسي: طي الحاجز سمح باختلاط المياه الدافئة العلوية مع القاع بفعل تيارات الحمل الحراري مما يقلل كفاءة التبريد.";
-}else if(baffleOpen && !pumpOn){
-botWater=(parseFloat(topWater)-6.8).toFixed(1);
-radNet=0;
-msg="وضع العزل الساكن: الحاجز يبطئ انتقال الحرارة للقاع، لكن توقف المضخة الشمسية أوقف طرد الحرارة عبر لوح PDRC.";
-}else{
-botWater=(parseFloat(topWater)-0.8).toFixed(1);
-radNet=0;
-msg="وضع الخزان التقليدي: اختلاط حراري كامل وارتفاع درجة حرارة المياه لمستويات غير مريحة للاستخدام.";
+function togglePump() {
+    pumpOn = !pumpOn;
+    const p = document.getElementById('btnPump');
+    p.classList.toggle('off', !pumpOn);
+    calcPhysics();
 }
 
-const diff=(parseFloat(botWater)-parseFloat(topWater)).toFixed(1);
-document.getElementById('kTop').textContent=topWater+' °C';
-const kb=document.getElementById('kBot');
-kb.textContent=botWater+' °C';
-kb.className='kpi-num '+(parseFloat(botWater)<29?'cold':'hot');
-document.getElementById('kBotState').textContent=parseFloat(botWater)<29?'مثالية ومطابقة لمعايير الراحة':'مرتفعة — تحتاج لتفعيل العزل والتدوير';
-document.getElementById('kRad').textContent=radNet+' W/m²';
-document.getElementById('kPump').textContent=pumpW+' W';
-document.getElementById('deltaBadge').textContent=`فارق التبريد: ${diff} °C`;
-document.getElementById('engMsg').textContent=msg;
-}
+document.getElementById('rngTemp').oninput = function() {
+    ambTemp = parseInt(this.value);
+    document.getElementById('lblTemp').textContent = ambTemp + ' °C';
+    calcPhysics();
+};
 
-function draw3DCylinder(cx,cy,rx,ry,h,topCol,sideCol,strokeCol){
-ctx.fillStyle=sideCol;
-ctx.beginPath();
-ctx.ellipse(cx,cy+h,rx,ry,0,0,Math.PI);
+document.getElementById('rngSun').oninput = function() {
+    solarIrr = parseInt(this.value);
+    document.getElementById('lblSun').textContent = solarIrr + ' W/m²';
+    calcPhysics();
+};
+
+function calcPhysics() {
+    const sunGain = (solarIrr / 1000) * 2.5;
+    const topWater = (ambTemp - 2.5 + sunGain).toFixed(1);
+    const pumpW = pumpOn ? Math.min(20, Math.max(15, Math.round(14 + (solarIrr / 1100) * 6))) : 0;
+    document.getElementById('stPump').textContent = pumpOn ? 'نشطة (' + pumpW + 'W)' : 'متوقفة';
+
+    let botWater, radNet, msg;
+    if (baffleOpen && pumpOn) {
+        botWater = (21.8 + (ambTemp - 32) * 0.16).toFixed(1);
+        radNet = Math.round(85 + (ambTemp - 32) * 0.7);
+        msg = "كفاءة قصوى: حاجز العزل المرن يعزل قاع الخزان تماماً، وحلقة التدوير الإشعاعية تحافظ على برودة 220 لتراً طوال الذروة.";
+    } else if (!baffleOpen && pumpOn) {
+        botWater = (parseFloat(topWater) - 5.2).toFixed(1);
+        radNet = Math.round(70 + (ambTemp - 32) * 0.5);
+        msg = "تنبيه هندسي: طي الحاجز سمح باختلاط المياه الدافئة العلوية مع القاع بفعل تيارات الحمل الحراري مما يقلل كفاءة التبريد.";
+    } else if (baffleOpen && !pumpOn) {
+        botWater = (parseFloat(topWater) - 6.8).toFixed(1);
+        radNet = 0;
+        msg = "وضع العزل الساكن: الحاجز يبطئ انتقال الحرارة للقاع، لكن توقف المضخة الشمسية أوقف طرد الحرارة عبر لوح PDRC.";
+    } else {
+        botWater = (parseFloat(topWater) - 0.8).toFixed(1);
+        radNet = 0;
+        msg = "وضع الخزان التقليدي: اختلاط حراري كامل وارتفاع درجة حرارة المياه لمستويات غير مريحة للاستخدام.";
+    }
+
+    const diff = (parseFloat(botWater) - parseFloat(topWater)).toFixed(1);
+    document.getElementById('kTop').textContent = topWater + ' °C';
+    const kb = document.getElementById('kBot');
+    kb.textContent = botWater + ' °C';
+    kb.className = 'kpi-num ' + (parseFloat(botWater) < 29 ? 'cold' : 'hot');
