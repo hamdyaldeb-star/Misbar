@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منظومة تَدفُّق الذكية (Tadaffuq AI Enterprise NOC) — طبقة التكامل مع منصة وصل</title>
+<style>
+  :root {
+    --bg-dark: #070D19;
+    --panel-bg: #0E1726;
+    --panel-border: #1E293B;
+    --navy-accent: #13315C;
+    --gold: #D4AF37;
+    --gold-dim: rgba(212, 175, 55, 0.15);
+    --cyan: #06B6D4;
+    --cyan-dim: rgba(6, 182, 212, 0.12);
+    --emerald: #10B981;
+    --emerald-dim: rgba(16, 185, 129, 0.15);
+    --rose: #F43F5E;
+    --rose-dim: rgba(244, 63, 94, 0.15);
+    --amber: #F59E0B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 13px;
+    overflow-x: hidden;
+  }
+  /* Top NOC Command Bar */
+  .noc-header {
+    background: linear-gradient(90deg, #091324 0%, #0F2342 50%, #091324 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .noc-brand { display: flex; align-items: center; gap: 12px; }
+  .logo-hex {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--gold-dim); border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; color: var(--gold); font-size: 15px;
+  }
+  .noc-brand h1 { margin: 0; font-size: 1.1rem; letter-spacing: 0.2px; color: #fff; }
+  .noc-brand span { font-size: 0.78rem; color: var(--cyan); display: block; }
+  
+  .wasl-bridge {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid #334155;
+    padding: 6px 14px; border-radius: 8px;
+  }
+  .bridge-item { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+  .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--emerald);
+    box-shadow: 0 0 8px var(--emerald); animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.35; } 100% { opacity: 1; } }
+
+  /* View Switcher Tabs */
+  .nav-tabs {
+    display: flex; background: #0B1220; border-bottom: 1px solid var(--panel-border);
+    padding: 0 20px; gap: 6px; overflow-x: auto;
+  }
+  .tab-btn {
+    background: transparent; border: none; border-bottom: 3px solid transparent;
+    color: var(--text-muted); padding: 11px 16px; font-weight: bold; cursor: pointer;
+    font-size: 0.84rem; transition: 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(212, 175, 55, 0.05); }
+
+  /* Control Ribbon */
+  .control-ribbon {
+    background: var(--panel-bg); border-bottom: 1px solid var(--panel-border);
+    padding: 10px 20px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ctrl-btn {
+    background: #162238; border: 1px solid #334155; color: #E2E8F0;
+    padding: 7px 13px; border-radius: 6px; font-weight: bold; cursor: pointer;
+    font-size: 0.8rem; transition: 0.2s;
+  }
+  .ctrl-btn:hover { border-color: var(--cyan); color: #fff; }
+  .ctrl-btn.legacy-on { background: var(--rose-dim); border-color: var(--rose); color: #FDA4AF; }
+  .ctrl-btn.ai-on { background: var(--emerald-dim); border-color: var(--emerald); color: #6EE7B7; }
+  .ctrl-btn.warn-on { background: rgba(245, 158, 11, 0.2); border-color: var(--amber); color: #FCD34D; }
+
+  /* Main Workspace */
+  .workspace { padding: 14px 20px; max-width: 1440px; margin: 0 auto; }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px; margin-bottom: 14px;
+  }
+  .kpi-box {
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-top: 3px solid var(--cyan); border-radius: 8px; padding: 10px 14px;
+  }
+  .kpi-box.gold { border-top-color: var(--gold); }
+  .kpi-box.green { border-top-color: var(--emerald); }
+  .kpi-box.red { border-top-color: var(--rose); }
+  .kpi-lbl { font-size: 0.76rem; color: var(--text-muted); }
+  .kpi-num { font-size: 1.35rem; font-weight: bold; margin: 3px 0; color: #fff; }
+  .kpi-delta { font-size: 0.74rem; color: var(--emerald); }
+
+  /* Grid Layout for NOC */
+  .noc-grid { display: grid; grid-template-columns: 2.1fr 1fr; gap: 14px; }
+  @media (max-width: 1024px) { .noc-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel-bg); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .card-hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--panel-border); padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .card-hdr h3 { margin: 0; font-size: 0.92rem; color: var(--gold); }
+  .tag-pill {
+    font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;
+    background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3);
+  }
+
+  canvas {
+    width: 100%; border-radius: 6px; background: #060B14;
+    border: 1px solid #1E293B; display: block;
+  }
+
+  /* Fleet Telemetry Table */
+  .fleet-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+  .fleet-table th {
+    background: #131F33; color: var(--text-muted); text-align: right;
+    padding: 7px 8px; border-bottom: 1px solid #334155;
+  }
+  .fleet-table td { padding: 6px 8px; border-bottom: 1px solid #1E293B; }
+  .badge-st {
+    padding: 2px 6px; border-radius: 4px; font-size: 0.7rem; font-weight: bold;
+  }
+  .st-ok { background: var(--emerald-dim); color: #34D399; border: 1px solid var(--emerald); }
+  .st-warn { background: rgba(245,158,11,0.15); color: #FBBF24; border: 1px solid var(--amber); }
+  .st-err { background: var(--rose-dim); color: #FDA4AF; border: 1px solid var(--rose); }
+
+  /* Inspector & Driver Mobile Simulators */
+  .dual-devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  .device-frame {
+    background: #0B1322; border: 2px solid #334155; border-radius: 16px;
+    padding: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+  .device-top {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #1E293B; padding-bottom: 8px; margin-bottom: 10px;
+    font-size: 0.78rem; color: var(--cyan); font-weight: bold;
+  }
+  .clearance-card {
+    background: #111C30; border: 1px solid #2A3B59; border-radius: 10px;
+    padding: 12px; margin-bottom: 10px;
+  }
+  .qr-sim {
+    width: 84px; height: 84px; background: #fff; padding: 6px; border-radius: 6px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+  }
+  .qr-cell { background: #070D19; }
+  .qr-cell.w { background: #fff; }
+
+  /* Terminal & JSON */
+  .console-box {
+    background: #040811; border: 1px solid #1E293B; border-radius: 6px;
+    padding: 10px; font-family: 'Consolas', monospace; font-size: 0.76rem;
+    height: 185px; overflow-y: auto; color: #CBD5E1;
+  }
+  .log-line { margin-bottom: 4px; border-bottom: 1px dashed #1E293B; padding-bottom: 2px; }
+  .c-green { color: #34D399; }
+  .c-amber { color: #FBBF24; }
+  .c-red { color: #FB7185; }
+  .c-cyan { color: #38BDF8; }
+
+  .arch-diagram {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  }
+  .arch-node {
+    background: #111C30; border: 1px solid #334155; border-right: 4px solid var(--gold);
+    border-radius: 8px; padding: 12px;
+  }
+  .arch-node h4 { margin: 0 0 6px; color: var(--gold); font-size: 0.9rem; }
+  .arch-node p { margin: 0; font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+
+  footer {
+    text-align: center; padding: 12px; font-size: 0.78rem; color: var(--text-muted);
+    border-top: 1px solid var(--panel-border); margin-top: 16px; background: #09111E;
+  }
+</style>
+</head>
+<body>
+
+<div class="noc-header">
+  <div class="noc-brand">
+    <div class="logo-hex">تَدفُّق</div>
+    <div>
+      <h1>منظومة «تَدفُّق الذكية» (Tadaffuq AI — Enterprise Fleet &amp; Corridor NOC)</h1>
+      <span>مسبار طويق للابتكار | طبقة التحسين التنبؤي والتخليص الرقمي المتكاملة مع منصة «وصل» (TGA)</span>
+    </div>
+  </div>
+  <div class="wasl-bridge">
+    <div class="bridge-item"><span class="pulse-dot"></span> <strong>بث منصة وصل (Wasl Stream):</strong> متصل (1,240 حافلة نشطة)</div>
+    <div class="bridge-item" style="color:var(--cyan);"><strong>المعالجة:</strong> <span id="hdrMode">رصد سلبي تقليدي</span></div>
+    <div class="bridge-item" style="color:var(--gold);"><strong>PDPL:</strong> بيانات مسار مجهولة الهوية</div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('noc', this)">١. غرفة العمليات المركزية وخريطة المحور (NOC &amp; Corridor Map)</button>
+  <button class="tab-btn" onclick="switchTab('field', this)">٢. واجهات المراقب الميداني وقائد الحافلة (Field &amp; Driver Terminals)</button>
+  <button class="tab-btn" onclick="switchTab('arch', this)">٣. المعمارية البرمجية وتكامل API مع منصة «وصل»</button>
+</div>
+
+<div class="control-ribbon">
+  <div class="btn-group">
+    <span style="color:var(--text-muted); font-weight:bold; font-size:0.8rem;">وضع المحرك:</span>
+    <button id="btnLegacy" class="ctrl-btn legacy-on" onclick="setEngineMode('legacy')">الوضع التقليدي (بدون تحكم استباقي)</button>
+    <button id="btnAI" class="ctrl-btn" onclick="setEngineMode('ai')">تفعيل محرك «تَدفُّق AI» (الأوضاع الثلاثة)</button>
+  </div>
+  <div class="btn-group">
+    <span style="color:var(--text-muted); font-weight:bold; font-size:0.8rem;">اختبار السيناريوهات:</span>
+    <button id="btnSurge" class="ctrl-btn" onclick="toggleSurge()">ذروة تفويج مفاجئة (+45% كثافة)</button>
+    <button id="btnDrop" class="ctrl-btn" onclick="toggleCapDrop()">انخفاض استيعاب نقطة الفرز</button>
+    <button id="btnFlagBus" class="ctrl-btn" onclick="flagRandomBus()">محاكاة حافلة غير مستوفية للفرز</button>
+    <button id="btnOffline" class="ctrl-btn" onclick="toggleOffline()">ضعف الشبكة (Fallback)</button>
+  </div>
+</div>
+
+<div class="workspace">
+
+  <!-- TAB 1: NOC COMMAND CENTER -->
+  <div id="tab-noc" class="view-section active">
+    <div class="kpi-strip">
+      <div class="kpi-box red" id="boxBunch">
+        <div class="kpi-lbl">معامل تكتّل الحافلات (Bus Bunching Coefficient)</div>
+        <div class="kpi-num" id="valBunch">0.71 (حرج)</div>
+        <div class="kpi-delta" id="subBunch" style="color:#FDA4AF;">تلاصق 65% من الحافلات في مجموعات</div>
+      </div>
+      <div class="kpi-box red" id="boxWait">
+        <div class="kpi-lbl">متوسط زمن الانتظار بنقطة الفرز (Dwell-Time)</div>
+        <div class="kpi-num" id="valWait">14.8 دقيقة</div>
+        <div class="kpi-delta" id="subWait" style="color:#FDA4AF;">توقف إجباري لجميع الحافلات</div>
+      </div>
+      <div class="kpi-box gold">
+        <div class="kpi-lbl">كفاءة دوران الأسطول وطاقة المحور</div>
+        <div class="kpi-num" id="valCap">100% (الأساس)</div>
+        <div class="kpi-delta" id="subCap" style="color:var(--text-muted);">بدون تحسين استباقي</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-lbl">حجم البيانات المعالجة (Geofence Filter)</div>
+        <div class="kpi-num" id="valData">100% (بث خام)</div>
+        <div class="kpi-delta" id="subData" style="color:var(--cyan);">تتبع كامل المسار</div>
+      </div>
+      <div class="kpi-box green">
+        <div class="kpi-lbl">التكلفة الرأسمالية للأجهزة الإضافية</div>
+        <div class="kpi-num">0 ريال</div>
+        <div class="kpi-delta">طبقة برمجية فوق منصة «وصل»</div>
+      </div>
+    </div>
+
+    <div class="noc-grid">
+      <div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3>المراقبة المكانية للمحور (محطة الانطلاق ◄ سياج 5 كم ◄ سياج 2 كم ◄ نقطة الفرز)</h3>
+            <span class="tag-pill" id="corridorTag">محور: مكة المكرمة — المشاعر (مسار التفويج 04)</span>
+          </div>
+          <canvas id="corridorCanvas" width="860" height="250"></canvas>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-hdr">
+            <h3>مخطط التنبؤ الزمني بالتدفق وكثافة الوصول (ST-GNN 30-Min Forecast)</h3>
+            <span class="tag-pill">أفق التنبؤ: 30 دقيقة قادمة</span>
+          </div>
+          <canvas id="chartCanvas" width="860" height="135"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-hdr">
+            <h3>بث الحافلات الحية عبر تكامل «وصل»</h3>
+            <span class="tag-pill">تحديث لحظي</span>
+          </div>
+          <div style="max-height:215px; overflow-y:auto;">
+            <table class="fleet-table">
+              <thead>
+                <tr>
+                  <th>الحافلة</th>
+                  <th>الموقع / النطاق</th>
+                  <th>التخليص الرقمي</th>
+                  <th>أمر الجدولة</th>
+                </tr>
+              </thead>
+              <tbody id="fleetBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-hdr">
+            <h3>سجل محرك القرارات اللحظي (Decision Audit Log)</h3>
+            <span class="tag-pill" style="color:var(--emerald);">Latency &lt; 180ms</span>
+          </div>
+          <div class="console-box" id="nocLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: FIELD INSPECTOR & DRIVER INTERFACES -->
+  <div id="tab-field" class="view-section">
+    <div class="dual-devices">
+      <!-- Inspector Tablet -->
+      <div class="device-frame">
+        <div class="device-top">
+          <span>📱 الجهاز اللوحي للمراقب الميداني — نقطة الفرز</span>
+          <span style="color:var(--emerald);">متصل بمنظومة تَدفُّق ووصل</span>
+        </div>
+        <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0;">
+          يستقبل المراقب الميداني إشعاراً مسبقاً قبل وصول الحافلة بـ 2 كم؛ الحافلات الخضراء تعبر عبر المسار السريع دون إيقاف، بينما تُستوقف الحافلة الحمراء فقط للتفتيش الموجَّه.
+        </p>
+        <div id="inspectorList"></div>
+      </div>
+
+      <!-- Driver Screen -->
+      <div class="device-frame">
+        <div class="device-top">
+          <span>🚌 شاشة التوجيه الذكي لقائد الحافلة (Bus #104)</span>
+          <span style="color:var(--gold);">وضع: التحكم بالفواصل</span>
+        </div>
+        <div class="clearance-card" style="text-align:center; border-color:var(--gold);">
+          <div style="font-size:0.8rem; color:var(--text-muted);">التوجيه اللحظي من غرفة العمليات</div>
+          <div id="driverInstruction" style="font-size:1.25rem; font-weight:bold; color:var(--emerald); margin:8px 0;">
+            حافظ على السرعة الحالية (65 كم/س) — المسار السريع مفعّل
+          </div>
+          <div id="driverHeadway" style="font-size:0.82rem; color:var(--cyan);">
+            الفاصل الزمني عن الحافلة الأمامية: 3 دقائق و 10 ثوانٍ (مثالي)
+          </div>
+        </div>
+        <div class="clearance-card" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div style="font-weight:bold; color:#fff; margin-bottom:4px;">بطاقة التخليص الرقمي المسبق</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">بطاقة التشغيل: سارية (TGA-99412)</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">تصريح التفويج: معتمد (مسار 04)</div>
+            <div style="font-size:0.78rem; color:var(--emerald); font-weight:bold; margin-top:4px;">حالة العبور: مسار التخليص السريع (بدون توقف)</div>
+          </div>
+          <div class="qr-sim" title="رمز التخليص الرقمي المشفر">
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div>
+            <div class="qr-cell w"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell w"></div>
+            <div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div>
+            <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell w"></div><div class="qr-cell"></div><div class="qr-cell"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: SOFTWARE ARCHITECTURE & WASL API -->
+  <div id="tab-arch" class="view-section">
+    <div class="card">
+      <div class="card-hdr">
+        <h3>المعمارية البرمجية للتكامل مع منصة «وصل» (Stateless Event-Driven Microservice)</h3>
+        <span class="tag-pill">متوافق مع معايير SDAIA &amp; PDPL</span>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-node">
+          <h4>١. طبقة استيعاب البيانات (Wasl Kafka Stream)</h4>
+          <p>استقبال حزم الموقع والسرعة مجهولة الهوية من منصة «وصل» وتصفيتها عبر السياج الجغرافي الديناميكي (5 كم / 2 كم) لخفض المعالجة بنسبة 80%.</p>
+        </div>
+        <div class="arch-node">
+          <h4>٢. محرك التنبؤ بالازدحام (ST-GNN Engine)</h4>
+          <p>دمج سرعة الحافلة مع متوسط سرعة المقطع وزمن عبور الحافلة السابقة للتنبؤ بتشكل التكتّل قبل وقوعه بـ 15–30 دقيقة.</p>
+        </div>
+        <div class="arch-node">
+          <h4>٣. محرك القرارات الثلاثي (Dispatch Optimizer)</h4>
+          <p>إصدار أوامر آلية: تعديل فواصل الانطلاق (Headway)، التخزين المؤقت بالمحطات (Smart Metering)، أو التخليص الرقمي المسبق.</p>
+        </div>
+        <div class="arch-node">
+          <h4>٤. طبقة الخصوصية والصمود (PDPL &amp; Fallback)</h4>
+          <p>معالجة عديمة الحالة بدون تخزين بيانات شخصية للسائقين أو الركاب، مع جداول احتياطية مسبقة الحساب عند ضعف الشبكة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <div class="card-hdr">
+        <h3>حزمة التكامل البرمجية الحية (Live JSON Webhook Payload)</h3>
+        <span class="tag-pill" style="color:var(--emerald);">REST / Kafka Schema</span>
+      </div>
+      <pre class="console-box" id="apiJsonBox" style="height:220px; direction:ltr; text-align:left; color:#38BDF8;"></pre>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  مسبار طويق للابتكار (تحت التأسيس) — نموذج إثبات المفهوم الهندسي والتشغيلي المتكامل لـ «منظومة تَدفُّق الذكية» | جدة، المملكة العربية السعودية
+</footer>
+
+<script>
+const cCanvas = document.getElementById('corridorCanvas');
+const cCtx = cCanvas.getContext('2d');
+const chCanvas = document.getElementById('chartCanvas');
+const chCtx = chCanvas.getContext('2d');
+
+let engineMode = 'legacy';
+let surge = false;
+let capDrop = false;
+let offline = false;
+let buses = [];
+let historyLegacy = [55, 62, 70, 78, 85, 92, 95, 91, 88, 94, 96, 93];
+let historyAI = [55, 58, 60, 57, 54, 52, 55, 53, 51, 54, 52, 50];
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function logEvent(msg, cls = '') {
+  const box = document.getElementById('nocLog');
+  const div = document.createElement('div');
+  div.className = 'log-line ' + cls;
+  const t = new Date().toLocaleTimeString('ar-SA', { hour12: false });
+  div.textContent = `[${t}] ${msg}`;
+  box.prepend(div);
+  if (box.children.length > 35) box.removeChild(box.lastChild);
+}
+
+function initFleet() {
+  buses = [];
+  const plates = ['أ ب ح 101', 'د ر س 102', 'ق م ن 103', 'ط و ق 104', 'م ك هـ 105', 'ل ع ص 106', 'ن ق ل 107', 'س ع د 108', 'ح ج ج 109', 'و ص ل 110'];
+  for (let i = 0; i < 10; i++) {
+    let startX = engineMode === 'legacy'
+      ? 110 + (i < 5 ? i * 32 : 290 + (i - 5) * 35)
+      : 110 + i * 72;
+    buses.push({
+      id: 101 + i,
+      plate: plates[i],
+      x: startX,
+      speed: engineMode === 'legacy' ? (i % 3 === 0 ? 0.95 : 1.65) : 1.35,
+      wait: 0,
+      compliant: i !== 6,
+      action: 'سير منتظم'
+    });
+  }
+}
+
+function setEngineMode(m) {
+  engineMode = m;
+  document.getElementById('btnLegacy').className = m === 'legacy' ? 'ctrl-btn legacy-on' : 'ctrl-btn';
+  document.getElementById('btnAI').className = m === 'ai' ? 'ctrl-btn ai-on' : 'ctrl-btn';
+
+  if (m === 'legacy') {
+    document.getElementById('hdrMode').textContent = 'رصد سلبي تقليدي';
+    document.getElementById('valBunch').textContent = '0.71 (حرج)';
+    document.getElementById('subBunch').textContent = 'تلاصق 65% من الحافلات في مجموعات';
+    document.getElementById('subBunch').style.color = '#FDA4AF';
+    document.getElementById('boxBunch').className = 'kpi-box red';
+
+    document.getElementById('valWait').textContent = '14.8 دقيقة';
+    document.getElementById('subWait').textContent = 'توقف إجباري لجميع الحافلات';
+    document.getElementById('subWait').style.color = '#FDA4AF';
+    document.getElementById('boxWait').className = 'kpi-box red';
+
+    document.getElementById('valCap').textContent = '100% (الأساس)';
+    document.getElementById('subCap').textContent = 'بدون تحسين استباقي';
+    document.getElementById('valData').textContent = '100% (بث خام)';
+    document.getElementById('subData').textContent = 'تتبع كامل المسار';
+    logEvent('الوضع التقليدي: إيقاف التحكم بالفواصل الزمنية والتخليص المسبق.', 'c-red');
+  } else {
+    document.getElementById('hdrMode').textContent = 'تَدفُّق AI نشط (3 أوضاع)';
+    document.getElementById('valBunch').textContent = '0.08 (مثالي)';
+    document.getElementById('subBunch').textContent = 'انتظام الفواصل الزمنية بنسبة 94%';
+    document.getElementById('subBunch').style.color = '#34D399';
+    document.getElementById('boxBunch').className = 'kpi-box green';
+
+    document.getElementById('valWait').textContent = '1.6 دقيقة';
+    document.getElementById('subWait').textContent = 'عبور سريع بالتخليص الرقمي المسبق';
+    document.getElementById('subWait').style.color = '#34D399';
+    document.getElementById('boxWait').className = 'kpi-box green';
+
+    document.getElementById('valCap').textContent = '+28% كفاءة أعلى';
+    document.getElementById('subCap').textContent = 'زيادة الرحلات اليومية لنفس الأسطول';
+    document.getElementById('valData').textContent = '20% (-80% وفر)';
+    document.getElementById('subData').textContent = 'معالجة مركزة بالسياج 5 كم / 2 كم';
+    logEvent('تفعيل محرك تَدفُّق AI: تنشيط السياج الديناميكي وضبط الفواصل والتخليص الرقمي.', 'c-green');
+  }
+  initFleet();
+  updatePanels();
+}
+
+function toggleSurge() {
+  surge = !surge;
+  document.getElementById('btnSurge').classList.toggle('warn-on', surge);
+  logEvent(surge
+    ? (engineMode === 'ai' ? 'ذروة تفويج (+45%): الخوارزمية تُعيد حساب الفواصل وتُفعّل التخزين الذكي بالمحطة.' : 'ذروة تفويج (+45%): تكدس حاد وتوقف حركة الحافلات عند المدخل!')
+    : 'عودة كثافة التفويج إلى المستوى الطبيعي.', surge ? (engineMode === 'ai' ? 'c-cyan' : 'c-red') : '');
+  updatePanels();
+}
+
+function toggleCapDrop() {
+  capDrop = !capDrop;
+  document.getElementById('btnDrop').classList.toggle('warn-on', capDrop);
+  logEvent(capDrop
+    ? (engineMode === 'ai' ? 'انخفاض استيعاب نقطة الفرز: تفعيل وضع SMART_METERING لمنع امتداد الطابور.' : 'انخفاض استيعاب نقطة الفرز: اختناق مروري يمتد لـ 3 كم خلف النقطة!')
+    : 'استعادة كامل الطاقة الاستيعابية لنقطة الفرز.', capDrop ? (engineMode === 'ai' ? 'c-amber' : 'c-red') : '');
+  updatePanels();
+}
+
+function flagRandomBus() {
+  const b = buses.find(x => x.id === 107);
+  if (b) {
+    b.compliant = !b.compliant;
+    logEvent(b.compliant
+      ? 'حافلة 107: تم استيفاء الاشتراطات وتفعيل التخليص الرقمي المسبق.'
+      : 'تنبيه تفتيش موجَّه: رصد عدم استيفاء تصريح الحافلة 107 — توجيه للمسار الجانبي فقط.',
+      b.compliant ? 'c-green' : 'c-amber');
+    updatePanels();
+  }
+}
+
+function toggleOffline() {
+  offline = !offline;
+  document.getElementById('btnOffline').classList.toggle('warn-on', offline);
+  logEvent(offline
+    ? 'وضع الصمود التشغيلي (Fallback): التحول التلقائي للجداول المحسوبة مسبقاً بسبب ضعف الشبكة.'
+    : 'استعادة الاتصال السحابي اللحظي مع منصة وصل.', offline ? 'c-amber' : 'c-green');
+  updatePanels();
+}
+
+function updatePanels() {
+  // Update Driver Screen
+  const dInst = document.getElementById('driverInstruction');
+  const dHead = document.getElementById('driverHeadway');
+  if (engineMode === 'legacy') {
+    dInst.textContent = 'لا يوجد توجيه استباقي — اتبع إشارات الطريق التقليدية';
+    dInst.style.color = '#FDA4AF';
+    dHead.textContent = 'الفاصل الزمني غير منضبط (احتمالية تكتّل عالية)';
+  } else if (capDrop) {
+    dInst.textContent = 'تخزين مؤقت ذكي: تمهّل بالمحطة لمدة 90 ثانية لمواءمة سعة الفرز';
+    dInst.style.color = '#FBBF24';
+    dHead.textContent = 'تنظيم التدفق لمنع التوقف في عنق الزجاجة';
+  } else {
+    dInst.textContent = 'حافظ على السرعة الحالية (65 كم/س) — المسار السريع مفعّل';
+    dInst.style.color = '#34D399';
+    dHead.textContent = 'الفاصل الزمني عن الحافلة الأمامية: 3 دقائق و 10 ثوانٍ (مثالي)';
+  }
+
+  // Update API JSON
+  const payload = {
+    "platform": "Tadaffuq-AI-Enterprise-NOC",
+    "upstream_integration": "TGA_Wasl_RealTime_Stream",
+    "pdpl_compliance": { "pii_collected": false, "anonymized_route_token": "RT-MAK-04" },
+    "engine_state": engineMode === 'ai' ? "ACTIVE_OPTIMIZATION" : "LEGACY_PASSIVE",
+    "active_modes": engineMode === 'ai'
+      ? ["ANTI_BUNCHING_HEADWAY", capDrop ? "SMART_METERING_HOLD" : "DYNAMIC_FLOW", "DIGITAL_PRE_CLEARANCE"]
+      : ["NONE"],
+    "geofence_filter": { "outer_ring_km": 5, "clearance_ring_km": 2, "compute_reduction": "80%" },
+    "resilience_mode": offline ? "EDGE_PRECOMPUTED_FALLBACK" : "CLOUD_STREAM_SYNC"
+  };
+  document.getElementById('apiJsonBox').textContent = JSON.stringify(payload, null, 2);
+}
+
+function renderTables() {
+  const tbody = document.getElementById('fleetBody');
+  const insp = document.getElementById('inspectorList');
+  let rows = '';
+  let cards = '';
+
+  buses.slice(0, 6).forEach(b => {
+    let zone = b.x > 610 ? 'نقطة الفرز' : (b.x > 490 ? 'سياج 2 كم' : (b.x > 340 ? 'سياج 5 كم' : 'المسار العام'));
+    let badge = '';
+    if (engineMode === 'legacy') {
+      badge = '<span class="badge-st st-warn">فحص يدوي</span>';
+    } else if (b.compliant) {
+      badge = '<span class="badge-st st-ok">تخليص سريع</span>';
+    } else {
+      badge = '<span class="badge-st st-err">تفتيش موجَّه</span>';
+    }
+    rows += `<tr>
+      <td><strong>#${b.id}</strong> (${b.plate})</td>
+      <td>${zone}</td>
+      <td>${badge}</td>
+      <td style="color:var(--cyan);">${b.action}</td>
+    </tr>`;
+
+    if (b.x > 450 && b.x < 680) {
+      cards += `<div class="clearance-card" style="border-right:4px solid ${b.compliant && engineMode==='ai' ? '#10B981' : '#F43F5E'};">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>حافلة #${b.id} — لوحة: ${b.plate}</strong>
+          ${badge}
+        </div>
+        <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">
+          ${b.compliant && engineMode==='ai'
+            ? '✅ مستوفية لبطاقة التشغيل وتصريح التفويج — يُسمح بالعبور الفوري عبر المسار السريع.'
+            : '⚠️ تتطلب فحصاً ميدانياً موجهاً عند المسار الجانبي دون إيقاف بقية الحافلات.'}
+        </div>
+      </div>`;
+    }
+  });
+
+  tbody.innerHTML = rows;
+  insp.innerHTML = cards || '<div style="color:var(--text-muted); font-size:0.8rem; padding:10px;">بانتظار دخول الحافلات نطاق سياج الفرز (2 كم)...</div>';
+}
+
+function drawCorridor() {
+  cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+
+  // Geofence Rings
+  if (engineMode === 'ai') {
+    cCtx.fillStyle = 'rgba(6, 182, 212, 0.08)';
+    cCtx.fillRect(340, 35, 310, 175);
+    cCtx.strokeStyle = '#06B6D4';
+    cCtx.setLineDash([5, 5]);
+    cCtx.strokeRect(340, 35, 310, 175);
+
+    cCtx.fillStyle = 'rgba(16, 185, 129, 0.10)';
+    cCtx.fillRect(490, 42, 160, 161);
+    cCtx.setLineDash([]);
+
+    cCtx.fillStyle = '#38BDF8';
+    cCtx.font = 'bold 11px Tahoma';
+    cCtx.textAlign = 'center';
+    cCtx.fillText('سياج رصد 5 كم (خفض 80% بيانات)', 415, 26);
+    cCtx.fillStyle = '#34D399';
+    cCtx.fillText('سياج 2 كم (تخليص رقمي)', 570, 26);
+  }
+
+  // Highway Asphalt
+  cCtx.fillStyle = '#131C2E';
+  cCtx.fillRect(30, 80, 800, 96);
+
+  // Lanes
+  cCtx.strokeStyle = '#334155';
+  cCtx.setLineDash([12, 10]);
+  cCtx.lineWidth = 2;
+  cCtx.beginPath();
+  cCtx.moveTo(30, 128);
+  cCtx.lineTo(830, 128);
+  cCtx.stroke();
+  cCtx.setLineDash([]);
+
+  // Lane Labels
+  cCtx.fillStyle = '#64748B';
+  cCtx.font = '10px Tahoma';
+  cCtx.textAlign = 'right';
+  cCtx.fillText('المسار السريع للتخليص الرقمي (Fast Lane)', 320, 96);
+  cCtx.fillText('المسار الاعتيادي / الفحص الموجّه', 320, 168);
+
+  // Start Terminal
+  cCtx.fillStyle = '#1E3A8A';
+  cCtx.fillRect(25, 65, 75, 126);
+  cCtx.fillStyle = '#fff';
+  cCtx.font = 'bold 11px Tahoma';
+  cCtx.textAlign = 'center';
+  cCtx.fillText('محطة التفويج', 62, 122);
+  cCtx.fillStyle = '#FCD34D';
+  cCtx.font = '9px Tahoma';
+  cCtx.fillText(engineMode === 'ai' ? 'Smart Metering' : 'انطلاق عشوائي', 62, 140);
+
+  // Checkpoint Gate
+  const gateX = 650;
+  cCtx.fillStyle = capDrop ? '#F43F5E' : '#D4AF37';
+  cCtx.fillRect(gateX, 55, 14, 146);
+  cCtx.fillStyle = '#F8FAFC';
+  cCtx.font = 'bold 11px Tahoma';
+  cCtx.fillText('نقطة الفرز', gateX + 7, 45);
+  cCtx.fillStyle = engineMode === 'ai' ? '#34D399' : '#FDA4AF';
+  cCtx.font = '10px Tahoma';
+  cCtx.fillText(engineMode === 'ai' ? 'تخليص رقمي مسبق نشط' : 'توقف إجباري للفحص', gateX + 7, 222);
+
+  // Haram / Mashair Destination
+  cCtx.fillStyle = '#065F46';
+  cCtx.fillRect(775, 65, 60, 126);
+  cCtx.fillStyle = '#fff';
+  cCtx.font = 'bold 11px Tahoma';
+  cCtx.fillText('المشاعر', 805, 130);
+
+  // Move & Draw Buses
+  buses.sort((a, b) => b.x - a.x);
+  for (let i = 0; i < buses.length; i++) {
+    let b = buses[i];
+    let spd = b.speed * (surge ? 1.25 : 1.0);
+
+    if (engineMode === 'ai' && i > 0) {
+      let gap = buses[i - 1].x - b.x;
+      if (gap < 0) gap += 670;
+      if (gap < 68) { spd *= 0.5; b.action = 'تمهل (ضبط الفاصل)'; }
+      else if (gap > 88) { spd *= 1.18; b.action = 'تسريع (موازنة)'; }
+      else { b.action = 'فاصل مثالي'; }
+    } else if (engineMode === 'legacy' && i > 0) {
+      let gap = buses[i - 1].x - b.x;
+      if (gap > 0 && gap < 36) { spd = 0.15; b.action = 'تكتّل / ازدحام'; }
+      else { b.action = 'بدون توجيه'; }
+    }
+
+    if (engineMode === 'ai' && capDrop && b.x < 120) {
+      spd = 0.2;
+      b.action = 'تخزين مؤقت ذكي';
+    }
+
+    if (Math.abs(b.x - (gateX - 36)) < 4 && b.wait === 0) {
+      if (engineMode === 'legacy') {
+        b.wait = capDrop ? 130 : 80;
+      } else {
+        b.wait = b.compliant ? (capDrop ? 20 : 4) : 75;
+      }
+    }
+
+    if (b.wait > 0) { b.wait--; spd = 0; }
+    b.x += spd;
+    if (b.x > 740) { b.x = 105; b.wait = 0; }
+
+    const isFast = (engineMode === 'ai' && b.compliant);
+    const y = isFast ? 94 : 138;
+    cCtx.fillStyle = isFast ? '#10B981' : '#F43F5E';
+    cCtx.beginPath();
+    cCtx.roundRect(b.x, y, 34, 21, 4);
+    cCtx.fill();
+
+    cCtx.fillStyle = '#fff';
+    cCtx.font = 'bold 9px Tahoma';
+    cCtx.textAlign = 'center';
+    cCtx.fillText(b.id, b.x + 17, y + 14);
+  }
+}
+
+function drawChart() {
+  chCtx.clearRect(0, 0, chCanvas.width, chCanvas.height);
+  const w = chCanvas.width, h = chCanvas.height;
+
+  // Grid lines
+  chCtx.strokeStyle = '#1E293B';
+  chCtx.lineWidth = 1;
+  for (let y = 25; y < h; y += 30) {
+    chCtx.beginPath(); chCtx.moveTo(40, y); chCtx.lineTo(w - 20, y); chCtx.stroke();
+  }
+
+  // Capacity threshold line
+  chCtx.strokeStyle = '#F59E0B';
+  chCtx.setLineDash([6, 4]);
+  chCtx.beginPath(); chCtx.moveTo(40, 48); chCtx.lineTo(w - 20, 48); chCtx.stroke();
+  chCtx.setLineDash([]);
+  chCtx.fillStyle = '#FBBF24';
+  chCtx.font = '10px Tahoma';
+  chCtx.textAlign = 'left';
+  chCtx.fillText('حد الطاقة الاستيعابية الحرجة لنقطة الفرز', 50, 43);
+
+  function plotSeries(data, color) {
+    chCtx.strokeStyle = color;
+    chCtx.lineWidth = 2.5;
+    chCtx.beginPath();
+    data.forEach((val, idx) => {
+      const px = 50 + idx * ((w - 90) / (data.length - 1));
+      const py = h - 18 - (val / 100) * (h - 35);
+      if (idx === 0) chCtx.moveTo(px, py);
+      else chCtx.lineTo(px, py);
+    });
+    chCtx.stroke();
+  }
+
+  plotSeries(historyLegacy, '#F43F5E');
+  if (engineMode === 'ai') plotSeries(historyAI, '#10B981');
+
+  chCtx.fillStyle = '#FDA4AF';
+  chCtx.font = 'bold 10px Tahoma';
+  chCtx.textAlign = 'right';
+  chCtx.fillText('— منحنى التكدس التقليدي (تجاوز السعة)', w - 25, 20);
+  if (engineMode === 'ai') {
+    chCtx.fillStyle = '#34D399';
+    chCtx.fillText('— منحنى تَدفُّق AI (استقرار تحت الحد الحرج)', w - 240, 20);
+  }
+}
+
+let tick = 0;
+function mainLoop() {
+  tick++;
+  drawCorridor();
+  drawChart();
+  if (tick % 20 === 0) renderTables();
+  requestAnimationFrame(mainLoop);
+}
+
+setEngineMode('legacy');
+mainLoop();
+</script>
+</body>
+</html>

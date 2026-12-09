@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاكي وحدة التحقق الجغرافي وإثبات المغادرة (POC v9.0) — مسبار طويق للابتكار</title>
+<style>
+  :root {
+    --navy: #0f2537;
+    --teal: #0b6e4f;
+    --teal-light: #e6f4ef;
+    --gold: #c59b27;
+    --gold-light: #fcf8eb;
+    --red: #b91c1c;
+    --red-light: #fef2f2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #173a54 100%);
+    color: #fff; padding: 14px 24px; border-bottom: 3px solid var(--gold);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .brand-title { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+  .badge-gold { background: rgba(197,155,39,0.2); border: 1px solid var(--gold); color: #f8e5a0; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+  .main-grid {
+    display: grid; grid-template-columns: 360px 1fr 340px; gap: 20px;
+    max-width: 1400px; width: 100%; margin: 20px auto; padding: 0 16px; flex: 1;
+  }
+  @media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border-radius: 14px; border: 1px solid var(--border); padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+  .panel-title { font-size: 15px; font-weight: bold; color: var(--navy); border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+  /* Phone Simulator Frame */
+  .phone-frame {
+    width: 340px; margin: 0 auto; background: #0f172a; border-radius: 36px; padding: 12px;
+    box-shadow: 0 20px 40px rgba(15,37,55,0.25); border: 3px solid #334155; position: relative;
+  }
+  .phone-notch { width: 120px; height: 18px; background: #0f172a; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; margin: 0 auto; position: relative; z-index: 10; }
+  .phone-screen {
+    background: #f8fafc; border-radius: 26px; height: 630px; overflow-y: auto; position: relative;
+    display: flex; flex-direction: column; transition: background 0.3s;
+  }
+  .app-top {
+    background: linear-gradient(135deg, var(--teal) 0%, #08523b 100%);
+    color: #fff; padding: 16px 16px 22px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+  }
+  .app-top-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; opacity: 0.9; margin-bottom: 10px; }
+  .sdk-tag { background: rgba(255,255,255,0.18); padding: 2px 8px; border-radius: 10px; font-size: 10px; }
+  .user-card-mini { background: rgba(255,255,255,0.12); border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+  .status-ok { background: #dcfce7; color: #166534; }
+  .status-warn { background: #fef3c7; color: #92400e; }
+  .status-alert { background: #fee2e2; color: #991b1b; }
+
+  .screen-body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .info-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .info-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+  .info-row:last-child { margin-bottom: 0; }
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: bold;
+    cursor: pointer; width: 100%; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #08583f; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #1a3b57; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); text-align: right; justify-content: flex-start; font-weight: normal; font-size: 12.5px; margin-bottom: 8px; }
+  .btn-outline:hover { border-color: var(--teal); background: var(--teal-light); }
+  .btn-danger { background: var(--red-light); color: var(--red); border: 1px solid #fecaca; }
+
+  /* Biometric / Liveness Overlay inside Phone */
+  .overlay-modal {
+    position: absolute; inset: 0; background: rgba(15,23,42,0.94); color: #fff;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; text-align: center; z-index: 20; border-radius: 26px;
+  }
+  .face-ring {
+    width: 140px; height: 170px; border: 3px dashed var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 16px 0; position: relative;
+    transition: box-shadow 0.3s, border-color 0.3s;
+  }
+  .qr-box {
+    background: #fff; padding: 10px; border-radius: 12px; border: 2px solid var(--teal);
+    text-align: center; margin-top: 6px;
+  }
+  .log-list { max-height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .log-item { font-size: 12px; padding: 9px 11px; border-radius: 8px; background: #f8fafc; border-right: 3px solid var(--teal); line-height: 1.5; }
+  .log-item.warn { border-right-color: var(--gold); background: var(--gold-light); }
+  .log-item.err { border-right-color: var(--red); background: var(--red-light); }
+  .tag-pill { display: inline-block; font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: #e2e8f0; color: #334155; margin-left: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-title">
+    <span>مسبار طويق للابتكار</span>
+    <span class="badge-gold">وحدة تكامل مقترحة لمنصة «تصريح» و«نسك» — POC v9.0</span>
+  </div>
+  <div style="font-size: 12px; color: #cbd5e1;">
+    نطاق التخصص الحصري: <strong>السياج الجغرافي حول مكة + إثبات المغادرة القطعي + الامتثال لـ PDPL</strong>
+  </div>
+</header>
+
+<div class="main-grid">
+
+  <!-- Right Column: Controls & Scenarios -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>1. اختيار فئة المستخدم والسيناريو</span>
+      <span class="tag-pill">بيئة اختبار معزولة</span>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 6px;">فئة الملف الرقمي:</label>
+      <select id="userRole" onchange="switchUser()" style="width: 100%; padding: 9px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px;">
+        <option value="visitor">زائر (تأشيرة سياحة / زيارة — رقم حدود)</option>
+        <option value="resident">مقيم (بدون تصريح حج — رقم إقامة)</option>
+        <option value="permit">حاج / معتمر (حامل تصريح ساري — منصة تصريح)</option>
+        <option value="dependent">تابع / كبير سن (مرتبط بحساب مرافق)</option>
+      </select>
+    </div>
+
+    <div class="panel-title" style="margin-top: 10px;">
+      <span>2. محاكاة العمليات الأساسية</span>
+    </div>
+    <button class="btn btn-outline" onclick="triggerQuery()">
+      <span>🔍</span> <div><strong>طلب استعلام مكاني مفاجئ</strong><br><small style="color:var(--muted)">تفعيل التحقق الحيوي للوجه (3D Flash Liveness)</small></div>
+    </button>
+    <button class="btn btn-outline" onclick="triggerExitProof()">
+      <span>🛣️</span> <div><strong>محاكاة عبور بوابة الخروج وإثبات المغادرة</strong><br><small style="color:var(--muted)">دمج سجل البوابة الرسمية + توقيع العتاد + QR</small></div>
+    </button>
+    <button class="btn btn-outline" onclick="triggerPostPermit()">
+      <span>⏳</span> <div><strong>انتهاء صلاحية التصريح (إلزامية المغادرة)</strong><br><small style="color:var(--muted)">سيناريو التفويج والمغادرة بعد انتهاء النسك</small></div>
+    </button>
+
+    <div class="panel-title" style="margin-top: 14px;">
+      <span>3. اختبار التحديات الميدانية والحوكمة</span>
+    </div>
+    <button class="btn btn-outline" onclick="simLowBattery()">
+      <span>🔋</span> <div><strong>نفاد البطارية (3% Last Gasp + مهلة مرنة)</strong><br><small style="color:var(--muted)">تفعيل بديل SMS/OTP عبر جهاز مرافق</small></div>
+    </button>
+    <button class="btn btn-outline" onclick="simOffline()">
+      <span>📡</span> <div><strong>انقطاع الإنترنت (Offline Edge + أبراج Cell-ID)</strong><br><small style="color:var(--muted)">توقيع محلي مشفر في Secure Enclave</small></div>
+    </button>
+    <button class="btn btn-outline" onclick="simLostDevice()">
+      <span>📵</span> <div><strong>بلاغ فقدان/تعطل جهاز (حوكمة ومنع الظلم)</strong><br><small style="color:var(--muted)">إصدار مؤشر حالة فقط دون مخالفة آلية</small></div>
+    </button>
+    <button class="btn btn-danger" onclick="simSpoofing()" style="margin-top: 4px;">
+      <span>🚨</span> محاكاة تزييف الموقع (GPS Spoofing / حقن كاميرا)
+    </button>
+  </div>
+
+  <!-- Center Column: Mobile SDK Interface -->
+  <div style="display: flex; flex-direction: column; align-items: center;">
+    <div class="phone-frame">
+      <div class="phone-notch"></div>
+      <div class="phone-screen" id="phoneScreen">
+
+        <!-- Lock Screen (Fingerprint Entry) -->
+        <div id="lockScreen" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:24px; text-align:center;">
+          <div style="width:64px; height:64px; border-radius:18px; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:14px;">🛡️</div>
+          <h3 style="margin:0 0 6px; color:var(--navy);">وحدة الالتزام المكاني (SDK)</h3>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 24px;">مُدمجة داخل المنظومة الحكومية (تصريح / نسك / توكلنا)</p>
+          <button class="btn btn-primary" onclick="unlockApp()" style="padding:14px;">
+            <span>👆</span> الدخول العادي ببصمة الإصبع (Touch ID)
+          </button>
+          <p style="font-size:11px; color:var(--muted); margin-top:14px;">لا يتم فتح الكاميرا في الدخول العادي لتقليل الإزعاج</p>
+        </div>
+
+        <!-- Main App View -->
+        <div id="appMain" style="display:none; flex-direction:column; flex:1;">
+          <div class="app-top">
+            <div class="app-top-row">
+              <span>تكامل: منصة تصريح</span>
+              <span class="sdk-tag">PDPL: بدون تتبع مستمر</span>
+            </div>
+            <div class="user-card-mini">
+              <div>
+                <div id="uName" style="font-weight:bold; font-size:14px;">أحمد محمود (زائر)</div>
+                <div id="uId" style="font-size:11px; opacity:0.85;">رقم الحدود: 4920184712</div>
+              </div>
+              <span id="uStatusBadge" class="status-pill status-ok">ملتزم بالنطاق</span>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <!-- Geofence Status Card -->
+            <div class="info-box">
+              <div style="font-size:12px; font-weight:bold; color:var(--navy); margin-bottom:8px; display:flex; justify-content:space-between;">
+                <span>حالة السياج الجغرافي لمكة المكرمة</span>
+                <span style="color:var(--teal); font-size:11px;">OS Geofence (<1% بطارية)</span>
+              </div>
+              <div class="info-row">
+                <span style="color:var(--muted);">الموقع الحالي:</span>
+                <strong id="locText">جدة — خارج نطاق الحظر (68 كم)</strong>
+              </div>
+              <div class="info-row">
+                <span style="color:var(--muted);">حالة التصريح:</span>
+                <strong id="permitText">زيارة سياحية (غير مصرح بدخول مكة)</strong>
+              </div>
+              <div class="info-row">
+                <span style="color:var(--muted);">آخر تحقق حيوي:</span>
+                <strong id="lastCheckText">مُتحقق عبر البوابة (منذ ساعتين)</strong>
+              </div>
+            </div>
+
+            <!-- Dynamic Action / Alert Box -->
+            <div id="actionBox" class="info-box" style="background: var(--teal-light); border-color: #a7f3d0;">
+              <div id="actionTitle" style="font-weight:bold; font-size:13px; color:var(--teal); margin-bottom:4px;">الوضع النظامي مستقر</div>
+              <div id="actionDesc" style="font-size:12px; color:#065f46; line-height:1.5;">
+                يتيح هذا الضمان التقني استمرار تأشيرة الزيارة في كافة مدن المملكة دون قيود موسمية، مع عدم الحاجة لتتبع مسار حركتك.
+              </div>
+            </div>
+
+            <!-- QR Proof Container -->
+            <div id="qrContainer" class="qr-box" style="display:none;">
+              <div style="font-size:11px; font-weight:bold; color:var(--navy);">شهادة إثبات مغادرة / التزام رقمية (QR)</div>
+              <svg width="110" height="110" viewBox="0 0 100 100" style="margin:6px auto; display:block;">
+                <rect width="100" height="100" fill="#fff"/>
+                <rect x="10" y="10" width="25" height="25" fill="#0f2537"/>
+                <rect x="65" y="10" width="25" height="25" fill="#0f2537"/>
+                <rect x="10" y="65" width="25" height="25" fill="#0f2537"/>
+                <rect x="42" y="15" width="15" height="15" fill="#0b6e4f"/>
+                <rect x="40" y="40" width="20" height="20" fill="#c59b27"/>
+                <rect x="65" y="45" width="20" height="10" fill="#0f2537"/>
+                <rect x="45" y="68" width="15" height="22" fill="#0b6e4f"/>
+                <rect x="68" y="68" width="22" height="22" fill="#0f2537"/>
+              </svg>
+              <div id="qrMeta" style="font-size:10px; color:var(--muted);">موقّع رقمياً: Hardware Enclave | صالح لمدة 15 دقيقة</div>
+            </div>
+
+            <div style="margin-top:auto; display:flex; gap:8px;">
+              <button class="btn btn-navy" onclick="lockApp()" style="font-size:12px; padding:8px;">🔒 قفل الجلسة</button>
+              <button class="btn btn-primary" onclick="triggerQuery()" style="font-size:12px; padding:8px;">📸 تحقق حيوي فوري</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Liveness Modal -->
+        <div id="livenessModal" class="overlay-modal">
+          <div style="font-size:12px; color:var(--gold); font-weight:bold;">التحقق الحيوي النشط (Screen-Flash Liveness)</div>
+          <h4 id="liveModalTitle" style="margin:6px 0;">يرجى النظر للكاميرا لإثبات التواجد</h4>
+          <div class="face-ring" id="faceRing">
+            <span style="font-size:52px;">👤</span>
+          </div>
+          <p id="liveStepText" style="font-size:12px; color:#cbd5e1; margin:0 0 16px;">
+            جارٍ فحص انعكاس الضوء العشوائي لمنع حقن الفيديو وتوقيع العتاد...
+          </p>
+          <button class="btn btn-primary" id="confirmLiveBtn" onclick="completeLiveness()">إتمام المطابقة الحيوية الآن</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Left Column: Audit & Technical Log -->
+  <div class="panel">
+    <div class="panel-title">
+      <span>4. سجل التدقيق التقني والحوكمة</span>
+      <button onclick="clearLogs()" style="background:none; border:none; color:var(--teal); font-size:11px; cursor:pointer;">مسح</button>
+    </div>
+    <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; background:#f8fafc; padding:8px; border-radius:8px; border:1px solid var(--border);">
+      <strong>مبدأ الحوكمة المعتمد:</strong> النظام يصدر <em>«مؤشر حالة (Compliance Flag)»</em> فقط ولا يصدر مخالفات مالية آلية لضمان العدالة الإجرائية.
+    </div>
+    <div class="log-list" id="logList">
+      <div class="log-item"><strong>[تهيئة النظام]</strong> وحدة التكامل جاهزة للعمل كـ Add-on SDK مع منصة تصريح دون قاعدة بيانات مكررة.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const users = {
+    visitor: { name: "أحمد محمود (زائر)", id: "رقم الحدود: 4920184712", loc: "جدة — خارج نطاق الحظر (68 كم)", permit: "تأشيرة زيارة (غير مصرح بدخول مكة)", badge: "ملتزم بالنطاق", badgeClass: "status-ok" },
+    resident: { name: "سالم العتيبي (مقيم)", id: "رقم الإقامة: 2384910294", loc: "الطائف — خارج نطاق الحظر (52 كم)", permit: "مقيم (بدون تصريح حج موسمي)", badge: "ملتزم بالنطاق", badgeClass: "status-ok" },
+    permit: { name: "عبدالله الغامدي (حاج)", id: "تصريح رقم: TSR-994821", loc: "منى — داخل نطاق المشاعر المصرح به", permit: "تصريح حج ساري (منصة تصريح)", badge: "تصريح ساري", badgeClass: "status-ok" },
+    dependent: { name: "والدة / محمد الشهري (تابع)", id: "تابع مرتبط بحساب المرافق", loc: "المدينة المنورة — خارج نطاق مكة", permit: "زيارة عائلية (تُدار عبر المرافق)", badge: "مُدار بواسطة المرافق", badgeClass: "status-ok" }
+  };
+
+  let currentMode = "query";
+
+  function addLog(title, msg, type = "") {
+    const list = document.getElementById("logList");
+    const div = document.createElement("div");
+    div.className = "log-item " + type;
+    const time = new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    div.innerHTML = `<strong>[${time}] ${title}:</strong> ${msg}`;
+    list.prepend(div);
+  }
+
+  function clearLogs() {
+    document.getElementById("logList").innerHTML = "";
+  }
+
+  function unlockApp() {
+    document.getElementById("lockScreen").style.display = "none";
+    document.getElementById("appMain").style.display = "flex";
+    addLog("دخول عادي (Touch ID)", "تم التحقق ببصمة الإصبع السريعة دون تفعيل الكاميرا لتوفير الطاقة وراحة المستخدم.");
+  }
+
+  function lockApp() {
+    document.getElementById("appMain").style.display = "none";
+    document.getElementById("lockScreen").style.display = "flex";
+  }
+
+  function switchUser() {
+    unlockApp();
+    const role = document.getElementById("userRole").value;
+    const u = users[role];
+    document.getElementById("uName").innerText = u.name;
+    document.getElementById("uId").innerText = u.id;
+    document.getElementById("locText").innerText = u.loc;
+    document.getElementById("permitText").innerText = u.permit;
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = u.badge;
+    b.className = "status-pill " + u.badgeClass;
+    document.getElementById("qrContainer").style.display = "none";
+    setActionBox("الوضع النظامي مستقر", "تعمل وحدة السياج الجغرافي الأصلي (OS Geofence) باستهلاك أقل من 1% من البطارية ودون تتبع مستمر.", "ok");
+    addLog("تبديل الملف", `تم تحميل ملف: ${u.name} عبر واجهة الربط المعيارية.`);
+  }
+
+  function setActionBox(title, desc, state) {
+    const box = document.getElementById("actionBox");
+    const t = document.getElementById("actionTitle");
+    const d = document.getElementById("actionDesc");
+    t.innerText = title;
+    d.innerText = desc;
+    if (state === "ok") {
+      box.style.background = "#e6f4ef"; box.style.borderColor = "#a7f3d0";
+      t.style.color = "#0b6e4f"; d.style.color = "#065f46";
+    } else if (state === "warn") {
+      box.style.background = "#fcf8eb"; box.style.borderColor = "#fde68a";
+      t.style.color = "#92400e"; d.style.color = "#78350f";
+    } else {
+      box.style.background = "#fef2f2"; box.style.borderColor = "#fecaca";
+      t.style.color = "#b91c1c"; d.style.color = "#991b1b";
+    }
+  }
+
+  function triggerQuery() {
+    unlockApp();
+    currentMode = "query";
+    const role = document.getElementById("userRole").value;
+    document.getElementById("liveModalTitle").innerText = role === "dependent"
+      ? "التحقق الحيوي للتابع (بواسطة هاتف المرافق)"
+      : "طلب استعلام مكاني — التحقق الحيوي للوجه";
+    openLivenessModal();
+    addLog("طلب استعلام عند الطلب", "تم إرسال إشعار تحقق لحظي (On-Demand) دون تخزين مسار حركة سابق.", "warn");
+  }
+
+  function triggerExitProof() {
+    unlockApp();
+    currentMode = "exit";
+    document.getElementById("locText").innerText = "بوابة الشميسي (خارج حدود مكة المكرمة)";
+    document.getElementById("liveModalTitle").innerText = "تأكيد المغادرة الفعلي (بعد عبور البوابة)";
+    openLivenessModal();
+    addLog("رصد عبور بوابة خروج", "تم التقاط عبور البوابة الرسمية بنظام العبور الحر (Free-Flow) وطلب تأكيد الوجه خلال المهلة المرنة.", "warn");
+  }
+
+  function triggerPostPermit() {
+    unlockApp();
+    document.getElementById("userRole").value = "permit";
+    switchUser();
+    document.getElementById("permitText").innerText = "منتهي الصلاحية — يلزم المغادرة خلال 4 ساعات";
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = "بانتظار إثبات المغادرة"; b.className = "status-pill status-warn";
+    setActionBox("تنبيه التفويج والمغادرة", "انتهت مدة التصريح. يرجى مغادرة نطاق مكة وإتمام إثبات المغادرة عند عبور البوابة الرسمية.", "warn");
+    addLog("انتهاء صلاحية التصريح", "تفعيل مسار التحقق من المغادرة لدعم خطط التفويج في وزارة الحج.", "warn");
+  }
+
+  function openLivenessModal() {
+    const modal = document.getElementById("livenessModal");
+    const ring = document.getElementById("faceRing");
+    modal.style.display = "flex";
+    ring.style.borderColor = "#c59b27";
+    ring.style.boxShadow = "0 0 25px rgba(197,155,39,0.6)";
+    setTimeout(() => { ring.style.borderColor = "#38bdf8"; ring.style.boxShadow = "0 0 30px rgba(56,189,248,0.7)"; }, 600);
+    setTimeout(() => { ring.style.borderColor = "#22c55e"; ring.style.boxShadow = "0 0 30px rgba(34,197,94,0.7)"; }, 1200);
+  }
+
+  function completeLiveness() {
+    document.getElementById("livenessModal").style.display = "none";
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = currentMode === "exit" ? "تم إثبات المغادرة" : "تم التحقق بنجاح";
+    b.className = "status-pill status-ok";
+    document.getElementById("lastCheckText").innerText = "الآن (توقيع عتاد + انعكاس ضوئي)";
+    document.getElementById("qrContainer").style.display = "block";
+    if (currentMode === "exit") {
+      setActionBox("تم إصدار شهادة إثبات المغادرة القطعية", "تم دمج سجل البوابة الرسمية مع البصمة الحيوية وتوقيع العتاد لإثبات الخروج من مكة.", "ok");
+      addLog("نجاح إثبات المغادرة", "صدر رمز QR مشفر يثبت مغادرة مكة المكرمة بشكل قطعي.");
+    } else {
+      setActionBox("تم تأكيد الالتزام بالسياج الجغرافي", "المستخدم متواجد خارج نطاق مكة المكرمة وبحوزته جهازه الشخصي الموثق.", "ok");
+      addLog("نجاح المطابقة الحيوية", "اجتاز المستخدم فحص انعكاس الشاشة (Anti-Injection) وأثبت تواجده خارج النطاق.");
+    }
+  }
+
+  function simLowBattery() {
+    unlockApp();
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = "مهلة بطارية (60 دقيقة)"; b.className = "status-pill status-warn";
+    setActionBox("تفعيل إشارة Last Gasp (البطارية 3%)", "تم إرسال إشارة انخفاض الطاقة تلقائياً، ومنح مهلة 60 دقيقة مع إرسال رابط OTP عبر SMS لإتمام التحقق من أي جهاز مرافق.", "warn");
+    addLog("حماية الملتزم (نفاد البطارية)", "استقبال إشارة Last Gasp وتفعيل المهلة المرنة + قناة SMS البديلة لمنع المخالفة الخاطئة.", "warn");
+  }
+
+  function simOffline() {
+    unlockApp();
+    setActionBox("وضع العمل بدون إنترنت (Offline Edge)", "تم حفظ التحقق الحيوي وإحداثيات GPS بتوقيع زمني مشفر داخل Secure Enclave لحين عودة الشبكة، مع التحقق السلبي عبر أبراج Cell-ID.", "ok");
+    addLog("استمرارية العمل (انقطاع الشبكة)", "توقيع الحزمة محلياً ومطابقة برج الاتصال (Cell-ID) خارج نطاق مكة المكرمة.");
+  }
+
+  function simLostDevice() {
+    unlockApp();
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = "بلاغ فقدان جهاز (مُعلّق)"; b.className = "status-pill status-warn";
+    setActionBox("إيقاف الاستعلام مؤقتاً (حوكمة البيانات)", "تم تسجيل بلاغ فقدان الهاتف عبر أبشر وإصدار مؤشر حالة فقط دون أي مخالفة آلية لحين ربط شريحة بديلة.", "warn");
+    addLog("حوكمة والعدالة الإجرائية", "تجميد الاستعلامات الآلية بناءً على بلاغ فقدان الجهاز منعاً للظلم.", "warn");
+  }
+
+  function simSpoofing() {
+    unlockApp();
+    document.getElementById("qrContainer").style.display = "none";
+    const b = document.getElementById("uStatusBadge");
+    b.innerText = "اشتباه تلاعب تقني"; b.className = "status-pill status-alert";
+    setActionBox("تم رفض التحقق: اكتشاف تزييف موقع / حقن كاميرا", "رصد محرك سلامة العتاد تفعيل Mock Location وعدم تطابق برج الاتصال مع إحداثيات GPS. تم رفع مؤشر حالة للجهات المختصة.", "err");
+    addLog("تنبيه أمني (Anti-Spoofing)", "كشف تلاعب في إحداثيات GPS / حقن كاميرا افتراضية ورفض إصدار شهادة الالتزام.", "err");
+  }
+</script>
+</body>
+</html>
