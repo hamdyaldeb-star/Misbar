@@ -1,262 +1,94 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسبار طويق للابتكار | حلول المستقبل برؤية 2030</title>
-    <style>
-        :root {
-            --bg-dark: #0b1120;
-            --card-bg: #1e293b;
-            --primary: #38bdf8;
-            --primary-hover: #0284c7;
-            --accent-green: #10b981;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-color: #334155;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.7;
-        }
-        nav {
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 15px 5%;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .logo { font-size: 1.35rem; font-weight: bold; color: var(--primary); }
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            margin-right: 20px;
-            font-size: 0.95rem;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--primary); }
-
-        .hero {
-            text-align: center;
-            padding: 75px 20px 55px;
-            background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%);
-        }
-        .hero-tag {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.12);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            color: var(--primary);
-            padding: 6px 18px;
-            border-radius: 30px;
-            font-size: 0.88rem;
-            margin-bottom: 20px;
-        }
-        .hero h1 { font-size: 2.6rem; margin-bottom: 16px; color: #ffffff; }
-        .hero p {
-            max-width: 780px;
-            margin: 0 auto 25px;
-            color: #cbd5e1;
-            font-size: 1.15rem;
-        }
-
-        .container { max-width: 1120px; margin: 0 auto; padding: 45px 20px; }
-        .section-title {
-            text-align: center;
-            font-size: 1.9rem;
-            margin-bottom: 12px;
-            color: var(--primary);
-        }
-        .section-desc {
-            text-align: center;
-            color: var(--text-muted);
-            margin-bottom: 45px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .vision-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-            margin-bottom: 60px;
-        }
-        .vision-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 26px;
-            transition: border-color 0.2s;
-        }
-        .vision-card:hover { border-color: var(--primary); }
-        .vision-card h3 { color: #ffffff; margin-bottom: 10px; font-size: 1.15rem; }
-        .vision-card p { color: var(--text-muted); font-size: 0.95rem; }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 25px;
-        }
-        .project-card {
-            background: linear-gradient(145deg, #1e293b, #151e2e);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 28px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .project-card:hover { transform: translateY(-5px); border-color: var(--primary); }
-        .badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 15px;
-            width: fit-content;
-        }
-        .badge-green {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--accent-green);
-        }
-        .project-card h2 { font-size: 1.4rem; margin-bottom: 12px; color: #ffffff; }
-        .project-card p { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 20px; }
-        .features-list {
-            list-style: none;
-            margin-bottom: 25px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .features-list li { margin-bottom: 8px; padding-right: 18px; position: relative; }
-        .features-list li::before {
-            content: "✓";
-            color: var(--primary);
-            position: absolute;
-            right: 0;
-            font-weight: bold;
-        }
-        .features-list.green li::before { color: var(--accent-green); }
-
-        .btn {
-            display: block;
-            text-align: center;
-            background: var(--primary-hover);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 13px 20px;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: background 0.2s;
-        }
-        .btn:hover { background: #0369a1; }
-        .btn-green { background: #059669; }
-        .btn-green:hover { background: #047857; }
-
-        .contact-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px 25px;
-            text-align: center;
-            margin-top: 50px;
-        }
-        .contact-box h2 { margin-bottom: 12px; color: #ffffff; }
-        .contact-box p { color: var(--text-muted); margin-bottom: 25px; }
-        .contact-btn {
-            display: inline-block;
-            background: transparent;
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 10px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            margin: 5px;
-            transition: all 0.2s;
-        }
-        .contact-btn:hover { background: var(--primary); color: #0b1120; }
-
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid var(--border-color);
-            color: #64748b;
-            font-size: 0.9rem;
-            margin-top: 50px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسبار طويق للابتكار | حلول المستقبل برؤية 2030</title>
+<style>
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 45%,#f8fafc 100%);color:#0f172a;margin:0;line-height:1.7}
+nav{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;padding:15px 5%;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+.logo{font-size:1.35rem;font-weight:bold;color:#0284c7}
+.nav-links a{color:#334155;text-decoration:none;margin-right:18px;font-size:0.95rem;font-weight:600;transition:color 0.2s}
+.nav-links a:hover{color:#0284c7}
+.hero{text-align:center;padding:85px 20px 70px;background:linear-gradient(rgba(15,23,42,0.68),rgba(2,132,199,0.75)),url('https://unsplash.com') center/cover no-repeat;color:#ffffff}
+.tag{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.4);color:#ffffff;padding:6px 18px;border-radius:30px;font-size:0.88rem;margin-bottom:18px;font-weight:bold}
+h1{font-size:2.6rem;margin:0 0 15px;text-shadow:0 2px 10px rgba(0,0,0,0.25)}
+.hero p{max-width:760px;margin:0 auto;color:#f1f5f9;font-size:1.15rem}
+.container{max-width:1120px;margin:0 auto;padding:40px 20px}
+.sec-title{text-align:center;font-size:1.9rem;color:#0369a1;margin:20px 0 10px}
+.sec-desc{text-align:center;color:#475569;margin-bottom:40px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:50px}
+.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 25px rgba(15,23,42,0.05);transition:transform 0.2s,box-shadow 0.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(2,132,199,0.12);border-color:#7dd3fc}
+.card h3,.card h2{margin:0 0 12px;color:#0f172a}
+.card p{color:#475569;font-size:0.95rem;margin:0 0 18px}
+.badge{display:inline-block;background:#e0f2fe;color:#0369a1;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:bold;margin-bottom:14px;width:fit-content}
+.badge.green{background:#dcfce7;color:#15803d}
+ul{list-style:none;padding:0;margin:0 0 22px;color:#334155;font-size:0.92rem}
+li{margin-bottom:8px;padding-right:18px;position:relative}
+li::before{content:"✓";color:#0284c7;position:absolute;right:0;font-weight:bold}
+.green-list li::before{color:#16a34a}
+.btn{display:block;text-align:center;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;box-shadow:0 4px 12px rgba(2,132,199,0.25);transition:opacity 0.2s}
+.btn:hover{opacity:0.92}
+.btn.green{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 12px rgba(16,185,129,0.25)}
+.contact{background:linear-gradient(rgba(15,23,42,0.82),rgba(3,105,161,0.85)),url('https://unsplash.com') center/cover no-repeat;color:#ffffff;border-radius:18px;padding:45px 25px;text-align:center;margin-top:35px;box-shadow:0 12px 30px rgba(15,23,42,0.15)}
+.contact h2{margin:0 0 12px;color:#ffffff}
+.contact p{color:#e2e8f0;margin-bottom:25px}
+.c-btn{display:inline-block;background:#ffffff;color:#0369a1;padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:bold;margin:5px;transition:transform 0.2s}
+.c-btn:hover{transform:scale(1.03)}
+footer{text-align:center;padding:28px;background:#f1f5f9;border-top:1px solid #e2e8f0;color:#64748b;font-size:0.9rem;margin-top:50px}
+</style>
 </head>
 <body>
-
-    <nav>
-        <div class="logo">مسبار طويق للابتكار</div>
-        <div class="nav-links">
-            <a href="#vision">أهدافنا وطموحاتنا</a>
-            <a href="#solutions">ابتكاراتنا وحلولنا</a>
-            <a href="#contact">تواصل معنا</a>
-        </div>
-    </nav>
-
-    <section class="hero">
-        <span class="hero-tag">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية</span>
-        <h1>مسبار طويق للابتكار</h1>
-        <p>نصنع حلولاً مستقبلية وأفكاراً إبداعية تسهم في تحقيق مستهدفات رؤية المملكة 2030، من خلال توظيف الذكاء الاصطناعي، الأبحاث التطبيقية، والطاقة النظيفة لمعالجة التحديات الواقعية بكفاءة واستدامة.</p>
-    </section>
-
-    <div class="container" id="vision">
-        <h2 class="section-title">أهدافنا وطموحاتنا في ظل رؤية 2030</h2>
-        <p class="section-desc">ننطلق بهمة عالية وطموح لا يحدّه سقف لابتكار حلول وطنية تجمع بين الإبداع التقني والاستدامة البيئية.</p>
-
-        <div class="vision-grid">
-            <div class="vision-card">
-                <h3>🏔️ همة طويق في الابتكار</h3>
-                <p>تحويل التحديات الميدانية والمناخية إلى فرص للريادة عبر أفكار إبداعية قابلة للتطبيق الفوري والقياس.</p>
-            </div>
-            <div class="vision-card">
-                <h3>☀️ التبريد الإشعاعي والطاقة النظيفة</h3>
-                <p>تطوير أنظمة هندسية غير إتلافية تعتمد على التبريد الإشعاعي السلبي (PDRC) والطاقة الشمسية لرفع كفاءة الموارد.</p>
-            </div>
-            <div class="vision-card">
-                <h3>🤖 الذكاء الاصطناعي وإدارة الحشود</h3>
-                <p>بناء طبقات برمجية تنبؤية ترتبط بالمنظومات الوطنية القائمة لرفع انسيابية التفويج وسلامة ضيوف الرحمن دون تكلفة إضافية.</p>
-            </div>
-            <div class="vision-card">
-                <h3>🛡️ السيادة الرقمية والخصوصية</h3>
-                <p>الالتزام التام بنظام حماية البيانات الشخصية (PDPL) ومعايير سدايا لتقديم تقنيات ذكية تحفظ خصوصية الأفراد.</p>
-            </div>
-        </div>
-
-        <h2 class="section-title" id="solutions">مسارات الابتكار والنماذج الأولية</h2>
-        <p class="section-desc">مشاريعنا التطبيقية التي تجمع بين البحث الهندسي المستدام والحلول الرقمية الذكية.</p>
-
-        <div class="projects-grid">
-            <div class="project-card">
-                <div>
-                    <span class="badge">Enterprise NOC v4.0</span>
-                    <h2>منظومة «تَدفُّق» الذكية</h2>
-                    <p>طبقة التحسين التنبؤي والتخليص الرقمي المسبق للحافلات المتكاملة مع منصة «وصل» لإدارة المحاور الحيوية.</p>
-                    <ul class="features-list">
-                        <li>التنبؤ بتكتّل الحافلات قبل وقوعه بـ (15 – 30 دقيقة).</li>
-                        <li>تخليص رقمي مسبق يتيح العبور السريع دون توقف.</li>
-                        <li>تقليل حجم البيانات المعالجة بنسبة 80% عبر السياج الجغرافي.</li>
-                    </ul>
-                </div>
-                <a href="tadaffuq.html" class="btn">تشغيل محاكي تَدفُّق ◄</a>
-            </div>
-
-            <div class="project-card">
-                <div>
-                    <span class="badge">Compliance SDK — POC v9.0</span>
-                    <h2>وحدة الالتزام المكاني وإثبات المغادرة</h2>
-                    <p>حزمة تكامل برمجية مقترحة لمنصتي «تصريح» و«نسك» لإدارة الالتزام المكاني حول مكة المكرمة وإثبات المغادرة.</p>
+<nav>
+<div class="logo">مسبار طويق للابتكار</div>
+<div class="nav-links">
+<a href="#vision">أهدافنا وطموحاتنا</a>
+<a href="#solutions">ابتكاراتنا وحلولنا</a>
+<a href="#contact">تواصل معنا</a>
+</div>
+</nav>
+<section class="hero">
+<span class="tag">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية</span>
+<h1>مسبار طويق للابتكار</h1>
+<p>نصنع حلولاً مستقبلية وأفكاراً إبداعية تسهم في تحقيق مستهدفات رؤية المملكة 2030 عبر توظيف الذكاء الاصطناعي، الأبحاث التطبيقية، والطاقة النظيفة.</p>
+</section>
+<div class="container" id="vision">
+<h2 class="sec-title">أهدافنا وطموحاتنا في ظل رؤية 2030</h2>
+<p class="sec-desc">ننطلق بهمة عالية وطموح لا يحدّه سقف لابتكار حلول وطنية تجمع بين الإبداع التقني والاستدامة البيئية.</p>
+<div class="grid">
+<div class="card"><div><h3>🏔️ همة طويق في الابتكار</h3><p>تحويل التحديات الميدانية والمناخية إلى فرص للريادة عبر أفكار إبداعية قابلة للتطبيق الفوري والقياس.</p></div></div>
+<div class="card"><div><h3>☀️ التبريد الإشعاعي والطاقة النظيفة</h3><p>تطوير أنظمة هندسية غير إتلافية تعتمد على التبريد الإشعاعي السلبي (PDRC) والطاقة الشمسية لرفع كفاءة الموارد.</p></div></div>
+<div class="card"><div><h3>🤖 الذكاء الاصطناعي وإدارة الحشود</h3><p>بناء طبقات برمجية تنبؤية ترتبط بالمنظومات الوطنية القائمة لرفع انسيابية التفويج وسلامة ضيوف الرحمن.</p></div></div>
+<div class="card"><div><h3>🛡️ السيادة الرقمية والخصوصية</h3><p>الالتزام التام بنظام حماية البيانات الشخصية (PDPL) ومعايير سدايا لتقديم تقنيات ذكية تحفظ الخصوصية.</p></div></div>
+</div>
+<h2 class="sec-title" id="solutions">مسارات الابتكار والنماذج الأولية</h2>
+<p class="sec-desc">مشاريعنا التطبيقية التي تجمع بين البحث الهندسي المستدام والحلول الرقمية الذكية.</p>
+<div class="grid">
+<div class="card">
+<div><span class="badge">Enterprise NOC v4.0</span><h2>منظومة «تَدفُّق» الذكية</h2><p>طبقة التحسين التنبؤي والتخليص الرقمي المسبق للحافلات المتكاملة مع منصة «وصل» لإدارة المحاور الحيوية.</p>
+<ul><li>التنبؤ بتكتّل الحافلات قبل وقوعه بـ (15 – 30 دقيقة).</li><li>تخليص رقمي مسبق يتيح العبور السريع دون توقف.</li><li>تقليل حجم البيانات المعالجة بنسبة 80% عبر السياج الجغرافي.</li></ul></div>
+<a href="tadaffuq.html" class="btn">تشغيل محاكي تَدفُّق ◄</a>
+</div>
+<div class="card">
+<div><span class="badge">Compliance SDK — POC v9.0</span><h2>وحدة الالتزام المكاني وإثبات المغادرة</h2><p>حزمة تكامل برمجية لمنصتي «تصريح» و«نسك» لإدارة الالتزام المكاني حول مكة المكرمة وإثبات المغادرة.</p>
+<ul><li>سياج جغرافي على مستوى النظام باستهلاك بطارية أقل من 1%.</li><li>تحقق حيوي (3D Liveness) وتوقيع عتاد لمنع التزييف.</li><li>إصدار مؤشر حالة وشهادات مغادرة رقمية بدون تتبع المسار.</li></ul></div>
+<a href="Tasreeh.html" class="btn">تشغيل محاكي الالتزام المكاني ◄</a>
+</div>
+<div class="card">
+<div><span class="badge green">نموذج منفعة — MT-SAIP-UM-02</span><h2>نظام التبريد الإشعاعي الطبقي للخزانات (PDRC)</h2><p>وحدة تجهيز لاحق غير إتلافية (Retrofit) لتبريد مياه الخزانات القائمة دون تخريم الجسم أو استهلاك كهرباء الشبكة.</p>
+<ul class="green-list"><li>حاجز عزل طبقي قابل للطي يعزل آخر 220 لتراً في قاع الخزان.</li><li>طوق توصيل علوي غير إتلافي للأنابيب والمستشعرات.</li><li>حلقة تدوير بغشاء إشعاعي (8–13 μm) ومضخة شمسية (15W–20W).</li></ul></div>
+<a href="solar_cooling.html" class="btn green">تشغيل محاكي التبريد الإشعاعي ◄</a>
+</div>
+</div>
+<div class="contact" id="contact">
+<h2>شراكات الابتكار والبحث والتطوير</h2>
+<p>نرحب بالتواصل مع الجهات الداعمة، حاضنات الأعمال، والمستثمرين لاستعراض النماذج الأولية ودراسات الجدوى.</p>
+<a href="https://github.com" target="_blank" class="c-btn">المستودع التقني (GitHub)</a>
+<a href="mailto:hamdy.aldeb@yahoo.com" class="c-btn">مراسلتنا عبر البريد الإلكتروني</a>
+</div>
+</div>
+<footer>© 2026 مسبار طويق للابتكار (تحت التأسيس) — جدة، المملكة العربية السعودية. نصنع المستقبل بهمة طويق.</footer>
+</body>
+</html>
