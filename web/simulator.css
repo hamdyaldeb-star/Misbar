@@ -1,0 +1,49 @@
+:root{--bg:#0b1220;--card:#111b2e;--border:#1e2f4d;--accent:#10b981;--blue:#3b82f6;--warn:#f59e0b;--danger:#ef4444;--text:#f1f5f9;--muted:#a3b1c6}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding:16px;line-height:1.5}
+.header{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);padding:14px 20px;border-radius:12px;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+h1{font-size:18px;margin:0}
+.sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{background:rgba(16,185,129,.15);color:var(--accent);border:1px solid var(--accent);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge.warn{background:rgba(245,158,11,.12);color:var(--warn);border-color:var(--warn)}
+.banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);color:#fde68a;padding:10px 14px;border-radius:10px;font-size:12.5px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}
+h2{margin:0 0 12px;font-size:15px;color:#38bdf8;border-bottom:1px solid var(--border);padding-bottom:8px}
+h3{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.btn-group{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+button{background:#1e293b;color:var(--text);border:1px solid #334155;padding:7px 11px;border-radius:8px;cursor:pointer;font-size:12px}
+button:hover{border-color:var(--blue)}
+button.active{background:var(--accent);border-color:var(--accent);color:#052e16;font-weight:700}
+.scenario{font-size:12.5px;color:var(--muted);min-height:2.6em;margin:4px 0 10px}
+.road{background:#090d16;border:1px dashed #334155;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.road-label{font-size:10px;color:#38bdf8}
+.lane{position:relative;height:34px;border-bottom:1px dashed #334155;margin:6px 0}
+.bus{position:absolute;top:6px;padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:700;background:var(--accent);color:#022c22;transform:translateX(50%);white-space:nowrap;transition:right .5s ease}
+.bus.hold{background:var(--warn);color:#3b2300}
+.bus.out{background:#475569;color:#e2e8f0;transform:none;top:6px}
+.scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:#0f172a;border:1px solid var(--border);padding:9px;border-radius:8px;min-width:0}
+.kpi span{display:block;font-size:11px;color:var(--muted)}
+.kpi strong{font-size:13.5px;color:var(--accent);overflow-wrap:anywhere}
+.kpi strong.review{color:var(--warn)}
+.rules{width:100%;border-collapse:collapse;font-size:11.5px}
+.rules th,.rules td{border-bottom:1px solid var(--border);padding:5px;text-align:right;vertical-align:top}
+.rules td.ev{direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:10.5px;color:var(--muted);overflow-wrap:anywhere}
+.yes{color:var(--warn);font-weight:700}.no{color:var(--muted)}
+.notes{margin:0;padding-inline-start:18px;font-size:12.5px}
+.notes li{margin:2px 0}
+.fine{font-size:11.5px;color:var(--muted)}
+details{margin-top:10px}summary{cursor:pointer;font-size:12px;color:var(--muted)}
+pre{background:#050911;border:1px solid #1e293b;padding:10px;border-radius:8px;font-size:11px;color:#a7f3d0;overflow:auto;max-height:320px;direction:ltr;text-align:left;margin:6px 0 0}
+.error{background:rgba(239,68,68,.12);border:1px solid var(--danger);color:#fecaca;padding:10px;border-radius:8px;margin-top:12px;font-size:12.5px}
+.footer{text-align:center;font-size:12px;color:var(--muted);margin-top:16px}
+
+.ev .chip{display:inline-block;margin:2px 3px;padding:1px 7px;border-radius:999px;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);font-family:ui-monospace,monospace;font-size:11px;white-space:nowrap;direction:ltr}
+@media (max-width:600px){.ev .chip{white-space:normal}}
+@media (max-width:600px){
+  table.rules td:first-child{font-size:10px;overflow-wrap:anywhere;max-width:110px}
+  .ev .chip{font-size:10px;overflow-wrap:anywhere}
+}

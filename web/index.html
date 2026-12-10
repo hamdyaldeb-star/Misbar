@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاكي مسبار وتدفّق الاستشاري v5.2</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="simulator.css">
+<script src="simulator.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div>
+    <h1>مسبار وتدفّق — المحاكي الاستشاري v5.2</h1>
+    <p class="sub">كل رقم في هذه الصفحة محسوب لحظياً من المحركات الفعلية عبر واجهة الخادم. لا توجد نتائج مكتوبة مسبقاً.</p>
+  </div>
+  <div class="badges">
+    <span class="badge">استشاري فقط</span>
+    <span class="badge">لا مخالفات آلية</span>
+    <span class="badge warn">نموذج أولي غير معتمد</span>
+  </div>
+</header>
+
+<div class="banner" role="note">
+  <strong>تنبيه منهجي:</strong> السيناريوهات بيانات اصطناعية. المنطقة الجغرافية المستخدمة تجريبية وليست حدوداً رسمية.
+  العتبات غير معايرة على بيانات تشغيل حقيقية. مؤشرات الانبعاثات حدود عليا تقديرية وليست قياساً.
+</div>
+
+<main class="grid">
+  <section class="card" aria-labelledby="flow-title">
+    <h2 id="flow-title">1. تدفّق — توصيات الممر</h2>
+    <div class="btn-group" id="flowButtons"></div>
+    <p class="scenario" id="flowDesc"></p>
+    <div class="road" aria-label="مواقع الحافلات نسبةً لنقطة التفتيش">
+      <div class="road-label">نقطة التفتيش ←</div>
+      <div class="lane" id="lane"></div>
+      <div class="scale"><span>0 كم</span><span>5 كم</span></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>التوصية</span><strong id="fAction">—</strong></div>
+      <div class="kpi"><span>القاعدة المفعّلة</span><strong id="fRule">—</strong></div>
+      <div class="kpi"><span>الفاصل الموصى به</span><strong id="fHeadway">—</strong></div>
+      <div class="kpi"><span>مسار HOV 2+</span><strong id="fHov">—</strong></div>
+      <div class="kpi"><span>طلبات أولوية الإشارة</span><strong id="fTsp">—</strong></div>
+      <div class="kpi"><span>انبعاثات متجنبة (حد أعلى)</span><strong id="fEsg">—</strong></div>
+    </div>
+    <h3>لماذا هذه التوصية؟</h3>
+    <table class="rules"><thead><tr><th>القاعدة</th><th>تحققت؟</th><th>الدليل</th></tr></thead><tbody id="fRules"></tbody></table>
+    <ul class="notes" id="fNotes"></ul>
+    <details><summary>الرد الكامل (JSON)</summary><pre id="flowJson"></pre></details>
+  </section>
+
+  <section class="card" aria-labelledby="geo-title">
+    <h2 id="geo-title">2. مسبار — إشارة الموقع الجغرافي</h2>
+    <div class="btn-group" id="geoButtons"></div>
+    <p class="scenario" id="geoDesc"></p>
+    <div class="kpis">
+      <div class="kpi"><span>نتيجة الموقع</span><strong id="gResult">—</strong></div>
+      <div class="kpi"><span>القرار</span><strong id="gDecision">—</strong></div>
+      <div class="kpi"><span>أقرب مسافة للحد</span><strong id="gDist">—</strong></div>
+      <div class="kpi"><span>مستوى الثقة بالموقع</span><strong id="gTrust">—</strong></div>
+    </div>
+    <h3>أسباب الإحالة للمراجعة</h3>
+    <ul class="notes" id="gReasons"></ul>
+    <h3>ملاحظات للمراجع البشري</h3>
+    <ul class="notes" id="gNotes"></ul>
+    <p class="fine">لا تُصدر هذه الخدمة حكماً بالامتثال، ولا تتحقق من الهوية أو التصريح. الإحداثيات لا تُخزَّن ولا تُسجَّل.</p>
+    <details><summary>الرد الكامل (JSON)</summary><pre id="geoJson"></pre></details>
+  </section>
+</main>
+
+<div class="error" id="err" hidden></div>
+<footer class="footer">مؤسس المبادرة: حمدي فوزي الديب — جدة، المملكة العربية السعودية — misbartuwaiq@gmail.com</footer>
+</body>
+</html>
