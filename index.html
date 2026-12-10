@@ -3,92 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مسبار طويق للابتكار | حلول المستقبل برؤية 2030</title>
+<title>مسبار طويق للابتكار | مسبار وتدفّق 5.2</title>
 <style>
-html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Tahoma,sans-serif;background:linear-gradient(180deg,#f0f9ff 0%,#ffffff 45%,#f8fafc 100%);color:#0f172a;margin:0;line-height:1.7}
-nav{background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0;padding:15px 5%;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
-.logo{font-size:1.35rem;font-weight:bold;color:#0284c7}
-.nav-links a{color:#334155;text-decoration:none;margin-right:18px;font-size:0.95rem;font-weight:600;transition:color 0.2s}
-.nav-links a:hover{color:#0284c7}
-.hero{text-align:center;padding:85px 20px 70px;background:linear-gradient(rgba(15,23,42,0.68),rgba(2,132,199,0.75)),url('https://unsplash.com') center/cover no-repeat;color:#ffffff}
-.tag{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.4);color:#ffffff;padding:6px 18px;border-radius:30px;font-size:0.88rem;margin-bottom:18px;font-weight:bold}
-h1{font-size:2.6rem;margin:0 0 15px;text-shadow:0 2px 10px rgba(0,0,0,0.25)}
-.hero p{max-width:760px;margin:0 auto;color:#f1f5f9;font-size:1.15rem}
-.container{max-width:1120px;margin:0 auto;padding:40px 20px}
-.sec-title{text-align:center;font-size:1.9rem;color:#0369a1;margin:20px 0 10px}
-.sec-desc{text-align:center;color:#475569;margin-bottom:40px;font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:50px}
-.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 25px rgba(15,23,42,0.05);transition:transform 0.2s,box-shadow 0.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(2,132,199,0.12);border-color:#7dd3fc}
-.card h3,.card h2{margin:0 0 12px;color:#0f172a}
-.card p{color:#475569;font-size:0.95rem;margin:0 0 18px}
-.badge{display:inline-block;background:#e0f2fe;color:#0369a1;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:bold;margin-bottom:14px;width:fit-content}
-.badge.green{background:#dcfce7;color:#15803d}
-ul{list-style:none;padding:0;margin:0 0 22px;color:#334155;font-size:0.92rem}
-li{margin-bottom:8px;padding-right:18px;position:relative}
-li::before{content:"✓";color:#0284c7;position:absolute;right:0;font-weight:bold}
-.green-list li::before{color:#16a34a}
-.btn{display:block;text-align:center;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;text-decoration:none;padding:13px;border-radius:10px;font-weight:bold;box-shadow:0 4px 12px rgba(2,132,199,0.25);transition:opacity 0.2s}
-.btn:hover{opacity:0.92}
-.btn.green{background:linear-gradient(135deg,#059669,#10b981);box-shadow:0 4px 12px rgba(16,185,129,0.25)}
-.contact{background:linear-gradient(rgba(15,23,42,0.82),rgba(3,105,161,0.85)),url('https://unsplash.com') center/cover no-repeat;color:#ffffff;border-radius:18px;padding:45px 25px;text-align:center;margin-top:35px;box-shadow:0 12px 30px rgba(15,23,42,0.15)}
-.contact h2{margin:0 0 12px;color:#ffffff}
-.contact p{color:#e2e8f0;margin-bottom:25px}
-.c-btn{display:inline-block;background:#ffffff;color:#0369a1;padding:11px 24px;border-radius:10px;text-decoration:none;font-weight:bold;margin:5px;transition:transform 0.2s}
-.c-btn:hover{transform:scale(1.03)}
-footer{text-align:center;padding:28px;background:#f1f5f9;border-top:1px solid #e2e8f0;color:#64748b;font-size:0.9rem;margin-top:50px}
+  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2f4d; --accent:#10b981; --blue:#38bdf8; --text:#f1f5f9; --muted:#94a3b8; }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .container { max-width: 1050px; margin: 0 auto; padding: 24px 16px; }
+  header { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px; }
+  .tag { display: inline-block; background: rgba(16,185,129,0.15); color: var(--accent); border: 1px solid var(--accent); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+  h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
+  p.lead { color: var(--muted); max-width: 750px; margin: 0 auto 20px; font-size: 15px; }
+  .btn { display: inline-block; background: var(--accent); color: #022c22; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; margin: 4px; }
+  .btn.outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 8px 0 10px; color: var(--blue); font-size: 18px; }
+  .card ul { padding-right: 18px; color: var(--muted); font-size: 14px; }
+  .card li { margin-bottom: 6px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
-<nav>
-<div class="logo">مسبار طويق للابتكار</div>
-<div class="nav-links">
-<a href="#vision">أهدافنا وطموحاتنا</a>
-<a href="#solutions">ابتكاراتنا وحلولنا</a>
-<a href="#contact">تواصل معنا</a>
+<div class="container">
+  <header>
+    <span class="tag">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية • الإصدار 5.2</span>
+    <h1>مسبار وتدفّق 5.2 — مسبار طويق للابتكار</h1>
+    <p class="lead">طبقة توصيات استشارية قابلة للتفسير فوق أنظمة التتبع القائمة، تقيس انتظام الحافلات بمؤشر زمن الانتظار الزائد (EWT) وتدعم الالتزام المكاني وفق نظام حماية البيانات الشخصية (PDPL) وضوابط الأمن السيبراني (NCA ECC-2:2024).</p>
+    <div>
+      <a class="btn" href="web/simulator_v3.html">تشغيل المحاكي الاستشاري الموحد ◄</a>
+      <a class="btn outline" href="https://github.com">المستودع التقني (GitHub)</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Tadaffuq Advisory Engine v5.2</span>
+      <h3>منظومة «تَدفُّق» الذكية للنقل والحشود</h3>
+      <p style="font-size:13px; color:#cbd5e1;">طبقة توصيات قابلة للتفسير تتكامل مع أنظمة التتبع القائمة دون التحكم المباشر بالإشارات أو إضافة أجهزة جديدة.</p>
+      <ul>
+        <li>قياس انتظام الخدمة بمؤشر زمن الانتظار الزائد (EWT) المعتمد دولياً.</li>
+        <li>معالجة تقارب الحافلات (Bus Bunching) ومزامنة وصول القطارات.</li>
+        <li>توصيات مسارات الإشغال المتعدد (Dynamic HOV 2+) وتوزيع الأحمال.</li>
+      </ul>
+      <a class="btn outline" href="web/simulator_v3.html">تجربة محاكي تَدفُّق ◄</a>
+    </div>
+
+    <div class="card">
+      <span class="tag">Spatial Signal SDK v5.2</span>
+      <h3>وحدة إشارة الالتزام المكاني الاستشارية</h3>
+      <p style="font-size:13px; color:#cbd5e1;">حزمة برمجية عديمة الحالة لإدارة النطاقات الجغرافية وفق ضوابط سدايا ونظام حماية البيانات الشخصية (PDPL).</p>
+      <ul>
+        <li>معالجة عديمة الحالة في الذاكرة دون تخزين إحداثيات الأشخاص أو هوياتهم.</li>
+        <li>نطاق عازل (500م) لمنع الإنذارات الكاذبة وكشف تزييف الموقع.</li>
+        <li>إحالة للمراجعة البشرية فقط دون إصدار مخالفات أو أحكام امتثال آلية.</li>
+      </ul>
+      <a class="btn outline" href="web/simulator_v3.html">تجربة محاكي الالتزام المكاني ◄</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>مؤسس المبادرة: <strong>حمدي فوزي الديب</strong> — جدة، المملكة العربية السعودية | جوال: 0539233591</p>
+    <p><a class="btn outline" href="mailto:misbartuwaiq@gmail.com">مراسلتنا عبر البريد الرسمي: misbartuwaiq@gmail.com</a></p>
+  </footer>
 </div>
-</nav>
-<section class="hero">
-<span class="tag">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية</span>
-<h1>مسبار طويق للابتكار</h1>
-<p>نصنع حلولاً مستقبلية وأفكاراً إبداعية تسهم في تحقيق مستهدفات رؤية المملكة 2030 عبر توظيف الذكاء الاصطناعي، الأبحاث التطبيقية، والطاقة النظيفة.</p>
-</section>
-<div class="container" id="vision">
-<h2 class="sec-title">أهدافنا وطموحاتنا في ظل رؤية 2030</h2>
-<p class="sec-desc">ننطلق بهمة عالية وطموح لا يحدّه سقف لابتكار حلول وطنية تجمع بين الإبداع التقني والاستدامة البيئية.</p>
-<div class="grid">
-<div class="card"><div><h3>🏔️ همة طويق في الابتكار</h3><p>تحويل التحديات الميدانية والمناخية إلى فرص للريادة عبر أفكار إبداعية قابلة للتطبيق الفوري والقياس.</p></div></div>
-<div class="card"><div><h3>☀️ التبريد الإشعاعي والطاقة النظيفة</h3><p>تطوير أنظمة هندسية غير إتلافية تعتمد على التبريد الإشعاعي السلبي (PDRC) والطاقة الشمسية لرفع كفاءة الموارد.</p></div></div>
-<div class="card"><div><h3>🤖 الذكاء الاصطناعي وإدارة الحشود</h3><p>بناء طبقات برمجية تنبؤية ترتبط بالمنظومات الوطنية القائمة لرفع انسيابية التفويج وسلامة ضيوف الرحمن.</p></div></div>
-<div class="card"><div><h3>🛡️ السيادة الرقمية والخصوصية</h3><p>الالتزام التام بنظام حماية البيانات الشخصية (PDPL) ومعايير سدايا لتقديم تقنيات ذكية تحفظ الخصوصية.</p></div></div>
-</div>
-<h2 class="sec-title" id="solutions">مسارات الابتكار والنماذج الأولية</h2>
-<p class="sec-desc">مشاريعنا التطبيقية التي تجمع بين البحث الهندسي المستدام والحلول الرقمية الذكية.</p>
-<div class="grid">
-<div class="card">
-<div><span class="badge">Enterprise NOC v4.0</span><h2>منظومة «تَدفُّق» الذكية</h2><p>طبقة التحسين التنبؤي والتخليص الرقمي المسبق للحافلات المتكاملة مع منصة «وصل» لإدارة المحاور الحيوية.</p>
-<ul><li>التنبؤ بتكتّل الحافلات قبل وقوعه بـ (15 – 30 دقيقة).</li><li>تخليص رقمي مسبق يتيح العبور السريع دون توقف.</li><li>تقليل حجم البيانات المعالجة بنسبة 80% عبر السياج الجغرافي.</li></ul></div>
-<a href="tadaffuq.html" class="btn">تشغيل محاكي تَدفُّق ◄</a>
-</div>
-<div class="card">
-<div><span class="badge">Compliance SDK — POC v9.0</span><h2>وحدة الالتزام المكاني وإثبات المغادرة</h2><p>حزمة تكامل برمجية لمنصتي «تصريح» و«نسك» لإدارة الالتزام المكاني حول مكة المكرمة وإثبات المغادرة.</p>
-<ul><li>سياج جغرافي على مستوى النظام باستهلاك بطارية أقل من 1%.</li><li>تحقق حيوي (3D Liveness) وتوقيع عتاد لمنع التزييف.</li><li>إصدار مؤشر حالة وشهادات مغادرة رقمية بدون تتبع المسار.</li></ul></div>
-<a href="Tasreeh.html" class="btn">تشغيل محاكي الالتزام المكاني ◄</a>
-</div>
-<div class="card">
-<div><span class="badge green">نموذج منفعة — MT-SAIP-UM-02</span><h2>نظام التبريد الإشعاعي الطبقي للخزانات (PDRC)</h2><p>وحدة تجهيز لاحق غير إتلافية (Retrofit) لتبريد مياه الخزانات القائمة دون تخريم الجسم أو استهلاك كهرباء الشبكة.</p>
-<ul class="green-list"><li>حاجز عزل طبقي قابل للطي يعزل آخر 220 لتراً في قاع الخزان.</li><li>طوق توصيل علوي غير إتلافي للأنابيب والمستشعرات.</li><li>حلقة تدوير بغشاء إشعاعي (8–13 μm) ومضخة شمسية (15W–20W).</li></ul></div>
-<a href="solar_cooling.html" class="btn green">تشغيل محاكي التبريد الإشعاعي ◄</a>
-</div>
-</div>
-<div class="contact" id="contact">
-<h2>شراكات الابتكار والبحث والتطوير</h2>
-<p>نرحب بالتواصل مع الجهات الداعمة، حاضنات الأعمال، والمستثمرين لاستعراض النماذج الأولية ودراسات الجدوى.</p>
-<a href="https://github.com" target="_blank" class="c-btn">المستودع التقني (GitHub)</a>
-<a href="mailto:hamdy.aldeb@yahoo.com" class="c-btn">مراسلتنا عبر البريد الإلكتروني</a>
-</div>
-</div>
-<footer>© 2026 مسبار طويق للابتكار (تحت التأسيس) — جدة، المملكة العربية السعودية. نصنع المستقبل بهمة طويق.</footer>
 </body>
 </html>
