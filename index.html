@@ -3,55 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مسبار طويق للابتكار | مسبار وتدفّق 5.2</title>
+<title>مسبار طويق للابتكار | مسبار وتدفّق 5.2 — نموذج أولي</title>
 <style>
-  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2f4d; --accent:#10b981; --blue:#38bdf8; --text:#f1f5f9; --muted:#94a3b8; }
+  :root { --bg:#0b1220; --card:#111b2e; --border:#1e2f4d; --accent:#10b981; --blue:#38bdf8; --warn:#f59e0b; --text:#f1f5f9; --muted:#94a3b8; }
   * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+  nav { background: rgba(17,27,46,0.9); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-weight: 800; color: #fff; text-decoration: none; font-size: 16px; }
+  .nav-links a { color: var(--muted); text-decoration: none; margin-right: 18px; font-size: 13px; }
   .container { max-width: 1050px; margin: 0 auto; padding: 24px 16px; }
-  header { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 24px; }
-  .tag { display: inline-block; background: rgba(16,185,129,0.15); color: var(--accent); border: 1px solid var(--accent); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+  header { text-align: center; padding: 36px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; margin-bottom: 20px; }
+  .tag { display: inline-block; background: rgba(245,158,11,0.15); color: var(--warn); border: 1px solid var(--warn); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+  .tag.green { background: rgba(16,185,129,0.15); color: var(--accent); border-color: var(--accent); }
   h1 { margin: 0 0 12px; font-size: 28px; color: #fff; }
-  p.lead { color: var(--muted); max-width: 750px; margin: 0 auto 20px; font-size: 15px; }
+  p.lead { color: var(--muted); max-width: 760px; margin: 0 auto 20px; font-size: 15px; }
   .btn { display: inline-block; background: var(--accent); color: #022c22; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px; margin: 4px; }
   .btn.outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); }
+  .status-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; font-size: 12px; }
+  .status-item { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 5px 12px; border-radius: 8px; color: var(--muted); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; margin-bottom: 24px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
   .card h3 { margin: 8px 0 10px; color: var(--blue); font-size: 18px; }
   .card ul { padding-right: 18px; color: var(--muted); font-size: 14px; }
   .card li { margin-bottom: 6px; }
+  .disclosure { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; font-size: 13px; color: #cbd5e1; }
+  .disclosure h4 { margin: 0 0 8px; color: var(--warn); font-size: 15px; }
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px; border-top: 1px solid var(--border); }
+  @media (max-width: 820px) { .nav-links { display: none; } }
 </style>
 </head>
 <body>
+<nav>
+  <a class="brand" href="#">مسبار طويق للابتكار</a>
+  <div class="nav-links">
+    <a href="#modules">الوحدات الاستشارية</a>
+    <a href="#disclosure">نطاق الإفصاح</a>
+    <a href="#contact">التواصل</a>
+  </div>
+</nav>
+
 <div class="container">
   <header>
-    <span class="tag">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية • الإصدار 5.2</span>
+    <span class="tag">نموذج أولي 5.2 — غير معتمد • جدة، المملكة العربية السعودية</span>
     <h1>مسبار وتدفّق 5.2 — مسبار طويق للابتكار</h1>
-    <p class="lead">طبقة توصيات استشارية قابلة للتفسير فوق أنظمة التتبع القائمة، تقيس انتظام الحافلات بمؤشر زمن الانتظار الزائد (EWT) وتدعم الالتزام المكاني وفق نظام حماية البيانات الشخصية (PDPL) وضوابط الأمن السيبراني (NCA ECC-2:2024).</p>
+    <p class="lead">طبقة توصيات استشارية قابلة للتفسير فوق أنظمة التتبع القائمة، تقيس انتظام الحافلات بمقياس داخلي قابل للمعايرة ومصمَّمة وفق مبادئ تقليل البيانات في نظام حماية البيانات الشخصية (PDPL) — قيد المراجعة القانونية والتقييم الميداني.</p>
     <div>
       <a class="btn" href="web/simulator_v3.html">تشغيل المحاكي الاستشاري الموحد ◄</a>
       <a class="btn outline" href="https://github.com">المستودع التقني (GitHub)</a>
     </div>
+    <div class="status-bar">
+      <span class="status-item">🟢 البنية البرمجية والاختبارات: يعمل فعلياً</span>
+      <span class="status-item">🟡 البيانات المعروضة: محاكاة تركيبية</span>
+      <span class="status-item">🟠 التجربة التشغيلية: لم يُختبر ميدانياً بعد</span>
+    </div>
   </header>
 
-  <div class="grid">
+  <div class="grid" id="modules">
     <div class="card">
-      <span class="tag">Tadaffuq Advisory Engine v5.2</span>
-      <h3>منظومة «تَدفُّق» الذكية للنقل والحشود</h3>
-      <p style="font-size:13px; color:#cbd5e1;">طبقة توصيات قابلة للتفسير تتكامل مع أنظمة التتبع القائمة دون التحكم المباشر بالإشارات أو إضافة أجهزة جديدة.</p>
+      <span class="tag green">Tadaffuq Advisory Engine • نموذج أولي 5.2</span>
+      <h3>منظومة «تَدفُّق» الاستشارية للنقل والحشود</h3>
+      <p style="font-size:13px; color:#cbd5e1;">طبقة توصيات قابلة للتفسير تتكامل مع أنظمة التتبع القائمة دون التحكم المباشر بالإشارات المرورية أو إضافة أجهزة جديدة.</p>
       <ul>
-        <li>قياس انتظام الخدمة بمؤشر زمن الانتظار الزائد (EWT) المعتمد دولياً.</li>
-        <li>معالجة تقارب الحافلات (Bus Bunching) ومزامنة وصول القطارات.</li>
+        <li>قياس انتظام الخدمة بمقياس تشغيلي داخلي قابل للمعايرة (EWT)، لا مؤشر معتمد دولياً.</li>
+        <li>معالجة تكتّل الحافلات (Bus Bunching) ومزامنة وصول القطارات.</li>
         <li>توصيات مسارات الإشغال المتعدد (Dynamic HOV 2+) وتوزيع الأحمال.</li>
       </ul>
       <a class="btn outline" href="web/simulator_v3.html">تجربة محاكي تَدفُّق ◄</a>
     </div>
 
     <div class="card">
-      <span class="tag">Spatial Signal SDK v5.2</span>
+      <span class="tag green">Spatial Signal SDK • نموذج أولي 5.2</span>
       <h3>وحدة إشارة الالتزام المكاني الاستشارية</h3>
-      <p style="font-size:13px; color:#cbd5e1;">حزمة برمجية عديمة الحالة لإدارة النطاقات الجغرافية وفق ضوابط سدايا ونظام حماية البيانات الشخصية (PDPL).</p>
+      <p style="font-size:13px; color:#cbd5e1;">حزمة برمجية عديمة الحالة لإدارة النطاقات الجغرافية وفق مبادئ تقليل البيانات في نظام حماية البيانات الشخصية (PDPL).</p>
       <ul>
         <li>معالجة عديمة الحالة في الذاكرة دون تخزين إحداثيات الأشخاص أو هوياتهم.</li>
         <li>نطاق عازل (500م) لمنع الإنذارات الكاذبة وكشف تزييف الموقع.</li>
@@ -61,8 +84,14 @@
     </div>
   </div>
 
-  <footer>
-    <p>مؤسس المبادرة: <strong>حمدي فوزي الديب</strong> — جدة، المملكة العربية السعودية | جوال: 0539233591</p>
+  <div class="disclosure" id="disclosure">
+    <h4>ما لا تدّعيه هذه الصفحة (إفصاح منهجي)</h4>
+    <p style="margin:0 0 6px;">• جميع الأرقام والسيناريوهات المعروضة في المحاكي هي <strong>بيانات محاكاة تركيبية</strong> لأغراض العرض التقني، وتتطلب تجربة صامتة (Shadow Trial) لمدة 12 أسبوعاً على بيانات تشغيل حقيقية لمعايرة العتبات وقياس الأثر الفعلي.</p>
+    <p style="margin:0;">• المنظومة تعمل بصفة <strong>استشارية بحتة</strong>، ولا تتصل حالياً بشكل حي بأي قاعدة بيانات حكومية، كما تخضع متطلبات الامتثال النظامي والأمني للمراجعة واعتماد الجهات المختصة عند الاستضافة.</p>
+  </div>
+
+  <footer id="contact">
+    <p>مؤسس المبادرة: <strong>حمدي فوزي الديب</strong> — جدة، المملكة العربية السعودية | نموذج أولي 5.2</p>
     <p><a class="btn outline" href="mailto:misbartuwaiq@gmail.com">مراسلتنا عبر البريد الرسمي: misbartuwaiq@gmail.com</a></p>
   </footer>
 </div>
