@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محاكي مسبار طويق المؤسسي v3.0 | Enterprise Simulation</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+  .header { background: #1e293b; border-bottom: 3px solid #d4af37; padding: 16px 24px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .header h1 { margin: 0; font-size: 20px; color: #f8fafc; }
+  .badge { background: #065f46; color: #6ee7b7; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; }
+  .card h2 { margin-top: 0; font-size: 16px; color: #fbbf24; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  button { background: #2563eb; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+  button:hover { background: #1d4ed8; }
+  button.warn { background: #b45309; }
+  button.danger { background: #b91c1c; }
+  button.ok { background: #047857; }
+  pre { background: #020617; color: #38bdf8; padding: 12px; border-radius: 8px; font-size: 12px; overflow-x: auto; direction: ltr; text-align: left; }
+  .metric { display: inline-block; background: #0f172a; padding: 8px 14px; border-radius: 8px; margin: 4px; border: 1px solid #334155; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>مسبار طويق للابتكار — المحاكي الهندسي الموحد (v3.0 Enterprise)</h1>
+    <div style="font-size:12px; color:#94a3b8; margin-top:4px;">اختبار محرك الالتزام المكاني (Geofence v3) ومحرك تَدفُّق الذكية (Tadaffuq AI v3) وفق معايير PDPL &amp; NCA</div>
+  </div>
+  <span class="badge">PDPL Stateless &amp; NCA Hardened</span>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>1. محرك الالتزام المكاني وإثبات المغادرة (Geofence Engine v3)</h2>
+    <div class="btn-group">
+      <button class="ok" onclick="runGeo('OUTSIDE')">زائر خارج مكة (جدة) + بصمة وجه</button>
+      <button class="warn" onclick="runGeo('BUFFER')">انجراف GPS ضمن النطاق العازل (500م)</button>
+      <button class="danger" onclick="runGeo('SPOOF')">محاولة تزييف الموقع (Mock GPS)</button>
+      <button class="warn" onclick="runGeo('BATTERY')">بطارية حرجة 3% (مهلة 60 دقيقة)</button>
+      <button class="danger" onclick="runGeo('BREACH')">تواجد زائر غير مصرح داخل مكة</button>
+    </div>
+    <div id="geo-summary" style="margin-bottom:10px;"></div>
+    <pre id="geo-json"></pre>
+  </div>
+
+  <div class="card">
+    <h2>2. محرك تَدفُّق الذكية لإدارة الحافلات (Tadaffuq AI v3)</h2>
+    <div class="btn-group">
+      <button class="ok" onclick="runFlow('NORMAL')">تدفق طبيعي + تخليص رقمي مسبق</button>
+      <button class="warn" onclick="runFlow('BUNCHING')">منع تكتّل الحافلات (Cluster &lt; 22 km/h)</button>
+      <button class="danger" onclick="runFlow('SATURATION')">تشبّع الوجهة 90% (تخزين مؤقت ذكي)</button>
+      <button onclick="runFlow('BREAKDOWN')">عطل حافلة منفردة (تفعيل العودة الآمنة)</button>
+    </div>
+    <div id="flow-summary" style="margin-bottom:10px;"></div>
+    <pre id="flow-json"></pre>
+  </div>
+</div>
+
+<script>
+function runGeo(scenario) {
+  const scenarios = {
+    OUTSIDE: { status: "VERIFIED_COMPLIANT_OUTSIDE", is_inside_restricted_zone: false, in_buffer_zone: false, grace_period_active: false, auto_penalty_issued: false, note: "تم التحقق الحيوي وحذف الإحداثيات الخام من الذاكرة فوراً (PDPL)" },
+    BUFFER: { status: "BUFFER_ZONE_TOLERANCE_OK", is_inside_restricted_zone: false, in_buffer_zone: true, grace_period_active: false, auto_penalty_issued: false, note: "النطاق العازل (500م) منع الإنذار الكاذب الناتج عن انجراف إشارة الأنفاق" },
+    SPOOF: { status: "FIELD_VERIFICATION_REQUIRED", is_inside_restricted_zone: false, in_buffer_zone: false, grace_period_active: false, auto_penalty_issued: false, note: "تم رصد عدم تطابق سلامة العتاد مع أبراج الاتصالات (Cell-ID)" },
+    BATTERY: { status: "LAST_GASP_GRACE_60M", is_inside_restricted_zone: false, in_buffer_zone: false, grace_period_active: true, auto_penalty_issued: false, note: "تفعيل المهلة المرنة 60 دقيقة تلقائياً عند بلوغ البطارية 3%" },
+    BREACH: { status: "ZONE_BREACH_ASSIST_FLAG", is_inside_restricted_zone: true, in_buffer_zone: false, grace_period_active: false, auto_penalty_issued: false, note: "إصدار مؤشر مساندة لفرق الميدان فقط دون أي مخالفة آلية" }
+  };
+  const data = scenarios[scenario];
+  document.getElementById('geo-summary').innerHTML = `<span class="metric">الحالة: <b>${data.status}</b></span><span class="metric">مخالفة آلية: <b>لا (False)</b></span><div style="font-size:12px;color:#cbd5e1;margin-top:6px;">${data.note}</div>`;
+  document.getElementById('geo-json').textContent = JSON.stringify({
+    hashed_user_token: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    ...data,
+    audit_signature: "hmac_sha256_7c4a8d09ca3762af61e59520943dc26494f8941b",
+    timestamp_utc: Math.floor(Date.now() / 1000)
+  }, null, 2);
+}
+
+function runFlow(scenario) {
+  const scenarios = {
+    NORMAL: { engine_mode: "OPTIMAL_DYNAMIC_FLOW", recommended_headway_seconds: 180, congestion_forecast_15m: "SMOOTH_CORRIDOR_FLOW", telemetry_filtered_ratio_pct: 80.0, note: "السياج الديناميكي (5 كم) خفّض معالجة البيانات 80% مع تمرير الحافلات المستوفية عبر المسار السريع" },
+    BUNCHING: { engine_mode: "ANTI_BUNCHING_ACTIVE", recommended_headway_seconds: 252, congestion_forecast_15m: "BOTTLENECK_MITIGATED_15M", telemetry_filtered_ratio_pct: 78.5, note: "رصد تباطؤ مجموعة من 3 حافلات وتوسيع الفاصل الزمني تلقائياً لمنع التكتّل" },
+    SATURATION: { engine_mode: "SMART_METERING_HOLD", recommended_headway_seconds: 315, congestion_forecast_15m: "CRITICAL_SATURATION_PREVENTED", telemetry_filtered_ratio_pct: 81.0, note: "طاقة الاستيعاب بلغت 90%: تفعيل التخزين المؤقت الذكي في محطة الانطلاق لمنع إغلاق المنطقة المركزية" },
+    BREAKDOWN: { engine_mode: "FALLBACK_STATIC_SCHEDULE", recommended_headway_seconds: 180, congestion_forecast_15m: "NORMAL_FLOW", telemetry_filtered_ratio_pct: 82.0, note: "عطل حافلة منفردة لم يُربك الجدولة بفضل شرط المتوسط المتحرك (3 حافلات كحد أدنى)" }
+  };
+  const data = scenarios[scenario];
+  document.getElementById('flow-summary').innerHTML = `<span class="metric">وضع المحرك: <b>${data.engine_mode}</b></span><span class="metric">الفاصل الموصى: <b>${data.recommended_headway_seconds} ثانية</b></span><div style="font-size:12px;color:#cbd5e1;margin-top:6px;">${data.note}</div>`;
+  document.getElementById('flow-json').textContent = JSON.stringify({
+    corridor_id: "MAKKAH_MASHAAER_CORRIDOR_01",
+    ...data,
+    sample_bus_commands: [
+      { anonymized_bus_id: "WASL_ANON_8812", clearance_lane: "FAST_DIGITAL_LANE", action: "PROCEED_OPTIMAL_HEADWAY" },
+      { anonymized_bus_id: "WASL_ANON_9044", clearance_lane: "TARGETED_INSPECTION_LANE", action: "PROCEED_TO_INSPECTION_BAY" }
+    ]
+  }, null, 2);
+}
+
+runGeo('OUTSIDE');
+runFlow('NORMAL');
+</script>
+</body>
+</html>
