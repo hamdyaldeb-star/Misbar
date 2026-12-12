@@ -24,7 +24,7 @@
   .tag{background:var(--soft);color:var(--brand);padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;width:fit-content;margin-bottom:10px}
   .metric{background:var(--soft);padding:8px 12px;border-radius:8px;margin:14px 0;font-size:.88rem;font-weight:600}
   .foot-card{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:.85rem}
-  .link-go{color:var(--brand);font-weight:700;text-decoration:none;cursor:pointer;background:none;border:none;font-family:inherit;font-size:.92rem}
+  .link-go{color:var(--brand);font-weight:700;text-decoration:none;cursor:pointer}
   .link-go:hover{text-decoration:underline}
   .box-contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 20px;text-align:center;margin:40px 0}
   footer{text-align:center;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
@@ -87,7 +87,7 @@
         <div class="metric">100% عمل دون اتصال</div>
         <div class="foot-card">
           <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
-          <button class="link-go" onclick="openApp('mithaq-hajj', '/ui/')">جرّب مِيثاق ←</button>
+          <a id="link-mithaq" class="link-go" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
         </div>
       </div>
     </article>
@@ -102,7 +102,7 @@
         <div class="metric">0 بيانات بنكية مطلوبة</div>
         <div class="foot-card">
           <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
-          <button class="link-go" onclick="openApp('mira-app-61f5', '/')">جرّب مِيرة ←</button>
+          <a id="link-mirah" class="link-go" target="_blank" rel="noopener">جرّب مِيرة ←</a>
         </div>
       </div>
     </article>
@@ -113,7 +113,6 @@
     <p style="color:var(--muted);margin:10px 0 20px">نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
     <a class="btn btn-primary" href="mailto:misbartuwaiq@gmail.com">راسلنا بالإيميل</a>
     <button class="btn" onclick="navigator.clipboard.writeText('misbartuwaiq@gmail.com');this.textContent='✓ تم نسخ الإيميل'">نسخ الإيميل</button>
-    <button class="btn" onclick="openGit()">مستودعات GitHub</button>
   </section>
 </main>
 
@@ -125,12 +124,8 @@
 </footer>
 
 <script>
-  function openApp(sub, path) {
-    window.open('https://' + sub + '.onrender.com' + path, '_blank', 'noopener');
-  }
-  function openGit() {
-    window.open('https://github.com' + 'hamdyaldeb-star?tab=repositories', '_blank', 'noopener');
-  }
+  document.getElementById('link-mithaq').href = ['https://', 'mithaq-hajj', '.', 'onrender', '.', 'com', '/ui/'].join('');
+  document.getElementById('link-mirah').href = ['https://', 'mira-app-61f5', '.', 'onrender', '.', 'com', '/'].join('');
 </script>
 </body>
 </html>
