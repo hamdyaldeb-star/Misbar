@@ -1,192 +1,126 @@
-<!DOCTYPE html>
+متنوعة<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مسبار طويق للابتكار | حلول تقنية سعودية عالية الموثوقية</title>
-<meta name="description" content="منظومة حلول تقنية سعودية من جدة: تَدفُّق لإدارة الحشود، وحدة الالتزام المكاني، مِيثاق لحملات الحج، ومِيرة للتموين الذكي.">
-
-<meta property="og:title" content="مسبار طويق للابتكار | Misbar">
-<meta property="og:description" content="نبني حلولاً تقنية سعودية عالية الموثوقية في النقل الذكي، الحج، وإدارة ميزانية الأسرة.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://github.io">
-
 <style>
-  :root{
-    --bg:#f8fafc; --card:#ffffff; --card-hover:#f1f5f9; --line:#e2e8f0;
-    --txt:#0f172a; --muted:#475569; --brand:#0f766e; --brand-hover:#115e59;
-    --brand-soft:#ccfbf1; --brand-txt:#0f766e; --metric-bg:#f0fdfa;
-  }
-  body.dark{
-    --bg:#0b1220; --card:#121b2e; --card-hover:#16223a; --line:#22304a;
-    --txt:#e8eefb; --muted:#9fb0cc; --brand:#2f9e8f; --brand-hover:#26857a;
-    --brand-soft:rgba(47,158,143,.15); --brand-txt:#5fd3c2; --metric-bg:rgba(47,158,143,.08);
-  }
+  :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--txt:#0f172a;--muted:#475569;--brand:#0f766e;--soft:#ccfbf1}
+  body.dark{--bg:#0b1220;--card:#121b2e;--line:#22304a;--txt:#e8eefb;--muted:#9fb0cc;--brand:#5fd3c2;--soft:rgba(47,158,143,.15)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;transition:background .25s,color .25s}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  
-  header{padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:100}
-  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-  .logo{font-size:1.25rem;font-weight:700;letter-spacing:-0.3px}
-  .logo span{color:var(--brand-txt)}
-  .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:.2s}
-  .nav-links a:hover{color:var(--brand-txt)}
-  .theme-btn{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-family:inherit}
-  .theme-btn:hover{border-color:var(--brand)}
-
-  .hero{padding:80px 0 60px;text-align:center}
-  .badge-top{display:inline-block;padding:6px 16px;border-radius:20px;background:var(--brand-soft);color:var(--brand-txt);font-size:.84rem;font-weight:600;margin-bottom:20px}
-  .hero h1{font-size:2.35rem;line-height:1.35;margin-bottom:18px}
-  .hero h1 em{font-style:normal;color:var(--brand-txt)}
-  .hero p{color:var(--muted);max-width:720px;margin:0 auto 32px;font-size:1.05rem}
-  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.98rem;transition:.2s;cursor:pointer;border:none;font-family:inherit}
-  .btn-main{background:var(--brand);color:#fff}
-  .btn-main:hover{background:var(--brand-hover);transform:translateY(-1px)}
-  .btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
-  .btn-ghost:hover{border-color:var(--brand)}
-
-  section{padding:54px 0}
-  .sec-title{font-size:1.5rem;margin-bottom:8px}
-  .sec-sub{color:var(--muted);margin-bottom:32px;font-size:.95rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.25s;box-shadow:0 2px 10px rgba(0,0,0,.03)}
-  .card:hover{border-color:var(--brand);transform:translateY(-2px)}
-  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--brand-soft);color:var(--brand-txt);margin-bottom:14px;width:fit-content}
-  .card h3{font-size:1.15rem;margin-bottom:10px}
-  .card p{color:var(--muted);font-size:.93rem;flex:1}
-  .metric{margin-top:16px;padding:10px 14px;border-inline-start:3px solid var(--brand);background:var(--metric-bg);border-radius:8px;font-size:.88rem;color:var(--txt)}
-  .metric b{color:var(--brand-txt);font-size:1.15rem;margin-inline-end:4px}
-  .status{margin-top:14px;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
-  .dot-live{background:#10b981;box-shadow:0 0 8px #10b981}
-  .live{color:#059669;font-weight:700}
-  body.dark .live{color:#5fd3c2}
-  .card-link{margin-top:14px;color:var(--brand-txt);text-decoration:none;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:4px}
-  .card-link:hover{text-decoration:underline}
-
-  .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .value{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .value h4{margin-bottom:8px;font-size:1.02rem;color:var(--brand-txt)}
-  .value p{color:var(--muted);font-size:.9rem}
-
-  .contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:42px 24px}
-  .contact h2{font-size:1.45rem;margin-bottom:10px}
-  .contact p{color:var(--muted);margin-bottom:24px;font-size:.95rem;max-width:600px;margin-inline:auto}
-  .copy-msg{font-size:.85rem;color:var(--brand-txt);margin-top:12px;min-height:20px;font-weight:600}
-
-  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem;background:var(--card)}
-  footer .fname{color:var(--txt);font-weight:700;margin-bottom:6px;font-size:.95rem}
-  footer a{color:var(--brand-txt);text-decoration:none;font-weight:600}
-  footer a:hover{text-decoration:underline}
-  .legal{margin-top:16px;font-size:.78rem;color:var(--muted);max-width:750px;margin-inline:auto}
-
-  @media(max-width:600px){
-    .hero h1{font-size:1.65rem}
-    .hero{padding:56px 0 40px}
-    .nav{justify-content:center}
-  }
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:10}
+  .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .nav a{color:var(--muted);text-decoration:none;margin-inline-start:16px;font-weight:600;font-size:.92rem}
+  .hero{text-align:center;padding:64px 0 48px}
+  .hero h1{font-size:2.1rem;margin:14px 0}
+  .hero p{color:var(--muted);max-width:640px;margin:0 auto 24px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);margin:4px;font-family:inherit;font-size:.94rem}
+  .btn-primary{background:#0f766e;color:#fff;border-color:#0f766e}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:28px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+  .tag{background:var(--soft);color:var(--brand);padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;width:fit-content;margin-bottom:10px}
+  .metric{background:var(--soft);padding:8px 12px;border-radius:8px;margin:14px 0;font-size:.88rem;font-weight:600}
+  .foot-card{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:.85rem}
+  .link-go{color:var(--brand);font-weight:700;text-decoration:none}
+  .box-contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 20px;text-align:center;margin:40px 0}
+  footer{text-align:center;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
-    <div class="logo">مسبار <span>طويق</span></div>
-    <div class="nav-links">
-      <a href="#gov">الجهات والمؤسسات</a>
-      <a href="#family">الأسرة</a>
-      <a href="#why">لماذا نحن</a>
+    <strong>مسبار <span style="color:var(--brand)">طويق</span></strong>
+    <div>
+      <a href="#solutions">المنظومات</a>
       <a href="#contact">تواصل</a>
-      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الداكن</button>
+      <button class="btn" style="padding:5px 10px;font-size:.82rem" onclick="document.body.classList.toggle('dark')">تبديل المظهر 🌓</button>
     </div>
   </div>
 </header>
 
-<div class="wrap hero">
-  <div class="badge-top">جدة، المملكة العربية السعودية • رؤية 2030</div>
-  <h1>نبني حلولاً تقنية سعودية <em>عالية الموثوقية</em></h1>
-  <p>نطوّر منظومات تجمع بين الذكاء الاصطناعي الاستشاري، والحوكمة الميدانية، وحماية الخصوصية، لخدمة النقل والحج وجودة حياة الأسرة.</p>
-  <div class="btns">
-    <a class="btn btn-main" href="#contact">تواصل للشراكات والاستثمار</a>
-    <a class="btn btn-ghost" href="#gov">استكشف الحلول ↓</a>
-  </div>
-</div>
+<main class="wrap">
+  <section class="hero">
+    <span class="tag">جدة • رؤية 2030</span>
+    <h1>حلول تقنية سعودية <span style="color:var(--brand)">عالية الموثوقية</span></h1>
+    <p>منظومات ذكاء اصطناعي استشاري وحوكمة ميدانية تحفظ الخصوصية لخدمة النقل والحج والأسرة.</p>
+    <a class="btn btn-primary" href="#contact">تواصل للشراكات</a>
+    <a class="btn" href="#solutions">استكشف الحلول ↓</a>
+  </section>
 
-<section id="gov">
-  <div class="wrap">
-    <h2 class="sec-title">مسار الجهات والمؤسسات</h2>
-    <p class="sec-sub">حلول للحكومات والقطاع الخاص في النقل والحشود والحج.</p>
-    <div class="grid">
-
-      <div class="card">
-        <span class="tag">حكومي</span>
-        <h3>تَدفُّق — إدارة الحشود والنقل</h3>
-        <p>رفع انسيابية الحركة وتقليل تكتل الحافلات عبر توصيات قابلة للتفسير، دون تغيير البنية التحتية. تشمل سياجاً جغرافياً ديناميكياً ومقياس انتظام الخدمة.</p>
-        <div class="metric"><b>500 م</b> نطاق سياج جغرافي ديناميكي</div>
-        <div class="status"><span class="dot"></span> الحالة: محاكي تجريبي</div>
+  <section id="solutions" class="grid">
+    <article class="card">
+      <div>
+        <span class="tag">الجهات • النقل</span>
+        <h3>تَدفُّق — إدارة الحشود</h3>
+        <p>رفع انسيابية الحافلات بتوصيات قابلة للتفسير وسياج جغرافي ديناميكي دون تعديل البنية التحتية.</p>
       </div>
+      <div>
+        <div class="metric">500 م نطاق سياج جغرافي</div>
+        <div class="foot-card"><span>الحالة: محاكي تجريبي</span></div>
+      </div>
+    </article>
 
-      <div class="card">
-        <span class="tag">بنية تحتية</span>
+    <article class="card">
+      <div>
+        <span class="tag">الجهات • الخصوصية</span>
         <h3>وحدة الالتزام المكاني</h3>
-        <p>تحقق جغرافي عالي الخصوصية: معالجة لحظية في الذاكرة دون تخزين الإحداثيات، مع تشفير ومقاومة تزييف المواقع. مصممة وفق مبادئ حماية البيانات الشخصية (PDPL).</p>
-        <div class="metric"><b>0</b> إحداثيات مخزّنة على الخادم</div>
-        <div class="status"><span class="dot"></span> الحالة: قيد التطوير</div>
+        <p>تحقق جغرافي لحظي في الذاكرة دون تخزين الإحداثيات، متوافق مع مبادئ حماية البيانات (PDPL).</p>
       </div>
-
-      <div class="card">
-        <span class="tag">اشتراك مؤسسي</span>
-        <h3>مِيثاق — جاهزية حملات الحج</h3>
-        <p>نظام موحد لإدارة جاهزية الحملات والتسكين والتفويج في المشاعر المقدسة، يعمل ميدانياً دون إنترنت مع مزامنة تلقائية.</p>
-        <div class="metric"><b>100%</b> عمل ميداني دون اتصال</div>
-        <div class="status"><span class="dot dot-live"></span> الحالة: <span class="live">متاح للتجربة</span></div>
-        <a class="card-link" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
+      <div>
+        <div class="metric">0 إحداثيات مخزّنة</div>
+        <div class="foot-card"><span>الحالة: قيد التطوير</span></div>
       </div>
+    </article>
 
-    </div>
-  </div>
-</section>
+    <article class="card">
+      <div>
+        <span class="tag">المؤسسات • الحج</span>
+        <h3>مِيثاق — جاهزية الحملات</h3>
+        <p>إدارة التسكين والتفويج في المشاعر المقدسة ميدانياً دون اتصال بالإنترنت مع مزامنة تلقائية.</p>
+      </div>
+      <div>
+        <div class="metric">100% عمل دون اتصال</div>
+        <div class="foot-card">
+          <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
+          <a class="link-go" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
+        </div>
+      </div>
+    </article>
 
-<section id="family">
+    <article class="card">
+      <div>
+        <span class="tag">الأسرة • متاح الآن</span>
+        <h3>مِيرة — التموين الذكي</h3>
+        <p>ربط الميزانية الشهرية بخطة التسوق ومقارنة الأسعار والمسافات بمشاركة عائلية دون بيانات بنكية.</p>
+      </div>
+      <div>
+        <div class="metric">0 بيانات بنكية مطلوبة</div>
+        <div class="foot-card">
+          <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
+          <a class="link-go" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة ←</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="contact" class="box-contact">
+    <h2>تواصل للشراكات والاستثمار</h2>
+    <p style="color:var(--muted);margin:10px 0 20px">نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
+    <a class="btn btn-primary" href="mailto:misbartuwaiq@gmail.com">راسلنا بالإيميل</a>
+    <button class="btn" onclick="navigator.clipboard.writeText('misbartuwaiq@gmail.com');this.textContent='✓ تم نسخ الإيميل'">نسخ الإيميل</button>
+    <a class="btn" href="https://github.com" target="_blank" rel="noopener">مستودعات GitHub</a>
+  </section>
+</main>
+
+<footer>
   <div class="wrap">
-    <h2 class="sec-title">مسار الأسرة</h2>
-    <p class="sec-sub">تقنية ذكية للحياة اليومية وإدارة ميزانية البيت.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="tag">متاح الآن</span>
-        <h3>مِيرة — التموين الذكي وإدارة ميزانية الأسرة</h3>
-        <p>تربط الميزانية الشهرية بخطة التسوق، وتقارن الأسعار وتكلفة المسافات، مع مشاركة عائلية برمز خاص دون أي بيانات بنكية.</p>
-        <div class="metric"><b>0</b> بيانات بنكية مطلوبة</div>
-        <div class="status"><span class="dot dot-live"></span> الحالة: <span class="live">متاح للتجربة</span></div>
-        <a class="card-link" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة ←</a>
-      </div>
-    </div>
+    <p><strong>مسبار طويق للابتكار</strong> — جدة، المملكة العربية السعودية</p>
+    <p style="margin-top:6px">جميع الحقوق محفوظة © 2026</p>
   </div>
-</section>
-
-<section id="why">
-  <div class="wrap">
-    <h2 class="sec-title">لماذا مسبار طويق</h2>
-    <p class="sec-sub">قواسم هندسية مشتركة تجعل حلولنا قابلة للتوسع.</p>
-    <div class="values">
-      <div class="value">
-        <h4>الخصوصية أولاً</h4>
-        <p>لا نجمع بيانات حساسة لا نحتاجها، ونصمم كل منتج وفق مبادئ حماية البيانات الشخصية.</p>
-      </div>
-      <div class="value">
-        <h4>جاهزية ميدانية</h4>
-        <p>حلول تعمل تحت الضغط وضعف الشبكة، مع مزامنة تلقائية عند عودة الاتصال.</p>
-      </div>
-      <div class="value">
-        <h4>نماذج إيرادات متنوعة</h4>
-        <p>ترخيص حكومي، اشتراك مؤسسي سحابي، وحلول مباشرة للأفراد.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
+</footer>
+</body>
+</html>
