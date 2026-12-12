@@ -2,43 +2,284 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>مسبار طويق للابتكار | حلول تقنية سعودية عالية الموثوقية</title>
 <style>
-  :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--txt:#0f172a;--muted:#475569;--brand:#0f766e;--soft:#ccfbf1}
-  body.dark{--bg:#0b1220;--card:#121b2e;--line:#22304a;--txt:#e8eefb;--muted:#9fb0cc;--brand:#5fd3c2;--soft:rgba(47,158,143,.15)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
-  header{background:var(--card);border-bottom:1px solid var(--line);padding:16px 0;position:sticky;top:0;z-index:10}
-  .nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-  .nav a{color:var(--muted);text-decoration:none;margin-inline-start:16px;font-weight:600;font-size:.92rem}
-  .hero{text-align:center;padding:64px 0 48px}
-  .hero h1{font-size:2.1rem;margin:14px 0}
-  .hero p{color:var(--muted);max-width:640px;margin:0 auto 24px}
-  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);margin:4px;font-family:inherit;font-size:.94rem}
-  .btn-primary{background:#0f766e;color:#fff;border-color:#0f766e}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:28px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
-  .tag{background:var(--soft);color:var(--brand);padding:3px 10px;border-radius:12px;font-size:.78rem;font-weight:700;width:fit-content;margin-bottom:10px}
-  .metric{background:var(--soft);padding:8px 12px;border-radius:8px;margin:14px 0;font-size:.88rem;font-weight:600}
-  .foot-card{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:.85rem}
-  .link-go{color:var(--brand);font-weight:700;text-decoration:none;cursor:pointer}
-  .link-go:hover{text-decoration:underline}
-  .box-contact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 20px;text-align:center;margin:40px 0}
-  footer{text-align:center;padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
-  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --line: #e2e8f0;
+    --txt: #0f172a;
+    --muted: #475569;
+    --brand: #0f766e;
+    --brand-hover: #0d5e57;
+    --soft: #ccfbf1;
+    --radius: 16px;
+    --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  }
+  body.dark {
+    --bg: #0b1220;
+    --card: #121b2e;
+    --line: #22304a;
+    --txt: #e8eefb;
+    --muted: #9fb0cc;
+    --brand: #5fd3c2;
+    --brand-hover: #4bc0af;
+    --soft: rgba(47, 158, 143, 0.15);
+    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  body {
+    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--txt);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
+  }
+
+  /* الشريط العلوي المتجاوب */
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand-logo {
+    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2vw, 20px);
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--brand);
+  }
+
+  /* القسم الترحيبي (Hero) */
+  .hero {
+    text-align: center;
+    padding: clamp(40px, 8vw, 80px) 0 clamp(32px, 6vw, 56px);
+  }
+  .hero h1 {
+    font-size: clamp(1.65rem, 4.5vw, 2.6rem);
+    line-height: 1.35;
+    margin: 16px 0;
+    font-weight: 800;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: clamp(0.95rem, 2vw, 1.12rem);
+    max-width: 680px;
+    margin: 0 auto 28px;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* الأزرار المتجاوبة */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--txt);
+    font-family: inherit;
+    font-size: 0.95rem;
+    min-height: 44px;
+    transition: all 0.2s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: #ffffff;
+    border-color: var(--brand);
+  }
+  body.dark .btn-primary {
+    color: #0b1220;
+  }
+  .btn-primary:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+  }
+  .btn-theme {
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 0.82rem;
+    border-radius: 8px;
+  }
+
+  /* شبكة البطاقات المرنة للكمبيوتر والهاتف */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(16px, 3vw, 24px);
+    margin: 24px 0 48px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(20px, 3.5vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover {
+    border-color: var(--brand);
+  }
+  .tag {
+    display: inline-block;
+    background: var(--soft);
+    color: var(--brand);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    font-size: clamp(1.15rem, 2.2vw, 1.3rem);
+    margin-bottom: 10px;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .metric {
+    background: var(--soft);
+    color: var(--txt);
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin: 18px 0 14px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  .foot-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    font-size: 0.88rem;
+  }
+  .link-go {
+    color: var(--brand);
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .link-go:hover {
+    text-decoration: underline;
+  }
+
+  /* صندوق التواصل */
+  .box-contact {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(28px, 5vw, 48px) clamp(18px, 4vw, 32px);
+    text-align: center;
+    margin: 40px 0 56px;
+    box-shadow: var(--shadow);
+  }
+  .box-contact h2 {
+    font-size: clamp(1.3rem, 3vw, 1.75rem);
+  }
+  .box-contact p {
+    color: var(--muted);
+    margin: 12px auto 24px;
+    max-width: 540px;
+    font-size: 0.98rem;
+  }
+  .contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* التذييل */
+  footer {
+    text-align: center;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.86rem;
+    background: var(--card);
+  }
+
+  /* تحسينات مخصصة لشاشات الهواتف الصغيرة */
+  @media (max-width: 540px) {
+    .hero-actions .btn,
+    .contact-actions .btn {
+      width: 100%;
+    }
+    .nav-links a {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <strong>مسبار <span style="color:var(--brand)">طويق</span></strong>
-    <div>
+    <div class="brand-logo">مسبار <span style="color:var(--brand)">طويق</span></div>
+    <div class="nav-links">
       <a href="#solutions">المنظومات</a>
       <a href="#contact">تواصل</a>
-      <button class="btn" style="padding:5px 10px;font-size:.82rem" onclick="document.body.classList.toggle('dark')">تبديل المظهر 🌓</button>
+      <button class="btn btn-theme" onclick="document.body.classList.toggle('dark')">تبديل المظهر 🌓</button>
     </div>
   </div>
 </header>
@@ -48,8 +289,10 @@
     <span class="tag">جدة • رؤية 2030</span>
     <h1>حلول تقنية سعودية <span style="color:var(--brand)">عالية الموثوقية</span></h1>
     <p>منظومات ذكاء اصطناعي استشاري وحوكمة ميدانية تحفظ الخصوصية لخدمة النقل والحج والأسرة.</p>
-    <a class="btn btn-primary" href="#contact">تواصل للشراكات</a>
-    <a class="btn" href="#solutions">استكشف الحلول ↓</a>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">تواصل للشراكات</a>
+      <a class="btn" href="#solutions">استكشف الحلول ↓</a>
+    </div>
   </section>
 
   <section id="solutions" class="grid">
@@ -110,9 +353,11 @@
 
   <section id="contact" class="box-contact">
     <h2>تواصل للشراكات والاستثمار</h2>
-    <p style="color:var(--muted);margin:10px 0 20px">نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
-    <a class="btn btn-primary" href="mailto:misbartuwaiq@gmail.com">راسلنا بالإيميل</a>
-    <button class="btn" onclick="navigator.clipboard.writeText('misbartuwaiq@gmail.com');this.textContent='✓ تم نسخ الإيميل'">نسخ الإيميل</button>
+    <p>نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="mailto:misbartuwaiq@gmail.com">راسلنا بالإيميل</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('misbartuwaiq@gmail.com');this.textContent='✓ تم نسخ الإيميل'">نسخ الإيميل</button>
+    </div>
   </section>
 </main>
 
