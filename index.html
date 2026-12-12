@@ -3,141 +3,197 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مسبار طويق للابتكار | حلول النقل الذكي والالتزام المكاني</title>
+<title>مسبار طويق للابتكار | حلول تقنية سعودية عالية الموثوقية</title>
+<meta name="description" content="منظومة حلول تقنية سعودية من جدة: تَدفُّق لإدارة الحشود، وحدة الالتزام المكاني، مِيثاق لحملات الحج، ومِيرة للتموين الذكي.">
+
+<meta property="og:title" content="مسبار طويق للابتكار | Misbar">
+<meta property="og:description" content="نبني حلولاً تقنية سعودية عالية الموثوقية في النقل الذكي، الحج، وإدارة ميزانية الأسرة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.io">
+
 <style>
-  :root { --primary:#0f4c5c; --secondary:#1b7a8c; --accent:#0d9488; --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0; }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
-  nav { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-  .brand { font-size: 20px; font-weight: 800; color: var(--primary); text-decoration: none; }
-  .nav-links a { color: var(--text); text-decoration: none; margin-right: 20px; font-size: 14px; font-weight: 600; }
-  .hero { background: linear-gradient(135deg, #0f4c5c 0%, #1d6f8a 60%, #2a9d8f 100%); color: #fff; text-align: center; padding: 60px 20px; }
-  .pill { display: inline-block; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); padding: 5px 16px; border-radius: 20px; font-size: 13px; margin-bottom: 14px; }
-  .hero h1 { margin: 0 0 14px; font-size: 36px; font-weight: 800; }
-  .hero p { max-width: 740px; margin: 0 auto 24px; font-size: 16px; opacity: 0.95; }
-  .btn { display: inline-block; background: #fff; color: var(--primary); padding: 11px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 14px; margin: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-  .btn.teal { background: var(--accent); color: #fff; }
-  .section { max-width: 1120px; margin: 0 auto; padding: 48px 20px; }
-  .sec-title { text-align: center; margin-bottom: 32px; }
-  .sec-title h2 { color: var(--primary); font-size: 26px; margin: 0 0 8px; }
-  .sec-title p { color: var(--muted); margin: 0; font-size: 15px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; box-shadow: 0 4px 14px rgba(15,76,92,0.05); display: flex; flex-direction: column; justify-content: space-between; }
-  .card h3 { color: var(--primary); margin: 8px 0 10px; font-size: 18px; }
-  .card p, .card li { color: var(--muted); font-size: 14px; }
-  .card ul { padding-right: 18px; margin-bottom: 18px; }
-  .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; width: fit-content; }
-  .disclosure { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px 22px; margin-top: 32px; font-size: 13px; color: #78350f; }
-  .cta-box { background: #0f4c5c; color: #fff; border-radius: 16px; padding: 36px 24px; text-align: center; margin-top: 36px; }
-  .cta-box h2 { margin: 0 0 10px; font-size: 24px; }
-  .cta-box p { margin: 0 auto 20px; max-width: 650px; color: #cbd5e1; font-size: 15px; }
-  footer { text-align: center; padding: 24px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }
-  @media (max-width: 768px) { .nav-links { display: none; } }
+  :root{
+    --bg:#0b1220; --card:#121b2e; --card-hover:#16223a; --line:#22304a;
+    --txt:#e8eefb; --muted:#9fb0cc; --brand:#2f9e8f; --brand-light:#5fd3c2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  
+  header{padding:20px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:100}
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{font-size:1.25rem;font-weight:700;letter-spacing:-0.3px}
+  .logo span{color:var(--brand-light)}
+  .nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:18px;transition:.2s}
+  .nav a:hover{color:var(--txt)}
+
+  .hero{padding:84px 0 64px;text-align:center}
+  .badge-top{display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(47,158,143,.12);border:1px solid rgba(47,158,143,.3);color:var(--brand-light);font-size:.82rem;margin-bottom:20px}
+  .hero h1{font-size:2.35rem;line-height:1.35;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--brand-light)}
+  .hero p{color:var(--muted);max-width:720px;margin:0 auto 32px;font-size:1.05rem}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.98rem;transition:.2s}
+  .btn-main{background:var(--brand);color:#fff}
+  .btn-main:hover{background:#26857a;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--txt)}
+  .btn-ghost:hover{border-color:var(--brand)}
+  .btn-line{border:1px solid var(--brand);color:var(--brand-light)}
+  .btn-line:hover{background:rgba(47,158,143,.12)}
+
+  section{padding:56px 0}
+  .sec-title{font-size:1.5rem;margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:32px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.25s}
+  .card:hover{background:var(--card-hover);border-color:#2e4266}
+  .tag{display:inline-block;font-size:.75rem;padding:4px 10px;border-radius:20px;background:rgba(47,158,143,.15);color:var(--brand-light);margin-bottom:14px;width:fit-content}
+  .card h3{font-size:1.15rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.93rem;flex:1}
+  .metric{margin-top:16px;padding:10px 14px;border-inline-start:3px solid var(--brand);background:rgba(47,158,143,.08);border-radius:8px;font-size:.88rem;color:#cfe9e4}
+  .metric b{color:var(--brand-light);font-size:1.15rem;margin-inline-end:4px}
+  .status{margin-top:14px;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block}
+  .dot-live{background:var(--brand-light);box-shadow:0 0 8px var(--brand-light)}
+  .live{color:var(--brand-light);font-weight:600}
+  .card-link{margin-top:14px;color:var(--brand-light);text-decoration:none;font-weight:600;font-size:.93rem;display:inline-flex;align-items:center;gap:4px}
+  .card-link:hover{text-decoration:underline}
+
+  .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .value{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .value h4{margin-bottom:8px;font-size:1.02rem;color:var(--brand-light)}
+  .value p{color:var(--muted);font-size:.9rem}
+
+  .contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:42px 24px}
+  .contact h2{font-size:1.45rem;margin-bottom:10px}
+  .contact p{color:var(--muted);margin-bottom:24px;font-size:.95rem;max-width:600px;margin-inline:auto}
+  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .fname{color:var(--txt);font-weight:600;margin-bottom:6px;font-size:.95rem}
+  footer a{color:var(--brand-light);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .legal{margin-top:16px;font-size:.78rem;color:#7c8ba6;max-width:750px;margin-inline:auto}
+
+  @media(max-width:600px){
+    .hero h1{font-size:1.65rem}
+    .hero{padding:56px 0 40px}
+    .nav{justify-content:center}
+    .nav a{margin-inline-start:10px;margin-inline-end:10px;font-size:.85rem}
+  }
 </style>
 </head>
 <body>
-<nav>
-  <a class="brand" href="#">مسبار طويق للابتكار</a>
-  <div class="nav-links">
-    <a href="#goals">أهدافنا وطموحاتنا</a>
-    <a href="#solutions">ابتكاراتنا وحلولنا</a>
-    <a href="#contact">تواصل معنا</a>
-  </div>
-</nav>
 
-<section class="hero">
-  <span class="pill">همة عالية مستلهمة من طويق — جدة، المملكة العربية السعودية • نموذج أولي 5.2</span>
-  <h1>مسبار طويق للابتكار</h1>
-  <p>نصنع حلولاً مستقبلية وأفكاراً إبداعية تسهم في تحقيق مستهدفات رؤية المملكة 2030 عبر توظيف الذكاء الاصطناعي، الأبحاث التطبيقية، والنقل الذكي.</p>
-  <div>
-    <a class="btn" href="web/simulator_v3.html">تشغيل المحاكي الهندسي الموحد ◄</a>
-    <a class="btn teal" href="https://github.com">المستودع التقني (GitHub)</a>
+<header>
+  <div class="wrap nav">
+    <div class="logo">مسبار <span>طويق</span></div>
+    <nav>
+      <a href="#gov">الجهات والمؤسسات</a>
+      <a href="#family">الأسرة</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="badge-top">جدة، المملكة العربية السعودية • رؤية 2030</div>
+  <h1>نبني حلولاً تقنية سعودية <em>عالية الموثوقية</em></h1>
+  <p>نطوّر منظومات تجمع بين الذكاء الاصطناعي الاستشاري، والحوكمة الميدانية، وحماية الخصوصية، لخدمة النقل والحج وجودة حياة الأسرة.</p>
+  <div class="btns">
+    <a class="btn btn-main" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة</a>
+    <a class="btn btn-line" href="mailto:misbartuwaiq@https://gmail.com—%20مسبار%20طويق">تواصل للشراكات والاستثمار</a>
+  </div>
+</div>
+
+<section id="gov">
+  <div class="wrap">
+    <h2 class="sec-title">مسار الجهات والمؤسسات</h2>
+    <p class="sec-sub">حلول للحكومات والقطاع الخاص في النقل والحشود والحج.</p>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag">حكومي</span>
+        <h3>تَدفُّق — إدارة الحشود والنقل</h3>
+        <p>رفع انسيابية الحركة وتقليل تكتل الحافلات عبر توصيات قابلة للتفسير، دون تغيير البنية التحتية. تشمل سياجاً جغرافياً ديناميكياً ومقياس انتظام الخدمة.</p>
+        <div class="metric"><b>500 م</b> نطاق سياج جغرافي ديناميكي</div>
+        <div class="status"><span class="dot"></span> الحالة: محاكي تجريبي</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">بنية تحتية</span>
+        <h3>وحدة الالتزام المكاني</h3>
+        <p>تحقق جغرافي عالي الخصوصية: معالجة لحظية في الذاكرة دون تخزين الإحداثيات، مع تشفير ومقاومة تزييف المواقع. مصممة وفق مبادئ حماية البيانات الشخصية (PDPL).</p>
+        <div class="metric"><b>0</b> إحداثيات مخزّنة على الخادم</div>
+        <div class="status"><span class="dot"></span> الحالة: قيد التطوير</div>
+      </div>
+
+      <div class="card">
+        <span class="tag">اشتراك مؤسسي</span>
+        <h3>مِيثاق — جاهزية حملات الحج</h3>
+        <p>نظام موحد لإدارة جاهزية الحملات والتسكين والتفويج في المشاعر المقدسة، يعمل ميدانياً دون إنترنت مع مزامنة تلقائية.</p>
+        <div class="metric"><b>100%</b> عمل ميداني دون اتصال</div>
+        <div class="status"><span class="dot"></span> الحالة: نموذج أولي</div>
+      </div>
+
+    </div>
   </div>
 </section>
 
-<section class="section" id="goals">
-  <div class="sec-title">
-    <h2>أهدافنا وطموحاتنا في ظل رؤية 2030</h2>
-    <p>ننطلق بهمة عالية وطموح لا يحدّه سقف لابتكار حلول وطنية تجمع بين الإبداع التقني والاستدامة.</p>
-  </div>
-  <div class="grid-4">
-    <div class="card">
-      <div>
-        <h3>🏔 همة طويق في الابتكار</h3>
-        <p>تحويل التحديات الميدانية والتشغيلية إلى فرص للريادة عبر أفكار إبداعية قابلة للتطبيق الفوري والقياس.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div>
-        <h3>🤖 الذكاء الاصطناعي وإدارة الحشود</h3>
-        <p>بناء طبقات توصيات استشارية قابلة للتفسير تتكامل مع المنظومات الوطنية القائمة لرفع انسيابية النقل.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div>
-        <h3>🛡 السيادة الرقمية والخصوصية</h3>
-        <p>التصميم وفق مبادئ تقليل البيانات في نظام حماية البيانات الشخصية (PDPL) ومعالجة عديمة الحالة.</p>
-      </div>
-    </div>
-    <div class="card">
-      <div>
-        <h3>🌱 الاستدامة وكفاءة الموارد</h3>
-        <p>خفض الانبعاثات الكربونية واستهلاك الوقود عبر تحسين تدفق الحافلات وتقليص أزمنة الانتظار.</p>
+<section id="family">
+  <div class="wrap">
+    <h2 class="sec-title">مسار الأسرة</h2>
+    <p class="sec-sub">تقنية ذكية للحياة اليومية وإدارة ميزانية البيت.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">متاح الآن</span>
+        <h3>مِيرة — التموين الذكي وإدارة ميزانية الأسرة</h3>
+        <p>تربط الميزانية الشهرية بخطة التسوق، وتقارن الأسعار وتكلفة المسافات، مع مشاركة عائلية برمز خاص دون أي بيانات بنكية.</p>
+        <div class="metric"><b>0</b> بيانات بنكية مطلوبة</div>
+        <div class="status"><span class="dot dot-live"></span> الحالة: <span class="live">متاح للتجربة</span></div>
+        <a class="card-link" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة ←</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="solutions" style="padding-top: 0;">
-  <div class="sec-title">
-    <h2>مسارات الابتكار والنماذج الأولية</h2>
-    <p>مشاريعنا التطبيقية الاستشارية المتوافقة مع المعايير الحكومية في المملكة.</p>
-  </div>
-  <div class="grid-2">
-    <div class="card">
-      <div>
-        <span class="badge">Tadaffuq Advisory Engine • نموذج أولي 5.2</span>
-        <h3>منظومة «تَدفُّق» الذكية لإدارة الحافلات والحشود</h3>
-        <p>طبقة توصيات قابلة للتفسير تتكامل مع أنظمة التتبع القائمة دون التحكم المباشر بالإشارات أو إضافة أجهزة.</p>
-        <ul>
-          <li>السياج الديناميكي (5 كم) لخفض معالجة البيانات 80% وتمرير الحافلات المستوفية عبر المسار السريع.</li>
-          <li>قياس انتظام الخدمة بمقياس داخلي قابل للمعايرة (EWT) ومنع تكتّل الحافلات (Bus Bunching).</li>
-          <li>التخزين المؤقت الذكي عند تشبّع الوجهة (85%) وتوصيات مسارات الإشغال المتعدد (Dynamic HOV).</li>
-        </ul>
+<section id="why">
+  <div class="wrap">
+    <h2 class="sec-title">لماذا مسبار طويق</h2>
+    <p class="sec-sub">قواسم هندسية مشتركة تجعل حلولنا قابلة للتوسع.</p>
+    <div class="values">
+      <div class="value">
+        <h4>الخصوصية أولاً</h4>
+        <p>لا نجمع بيانات حساسة لا نحتاجها، ونصمم كل منتج وفق مبادئ حماية البيانات الشخصية.</p>
       </div>
-      <a class="btn teal" href="web/simulator_v3.html">تشغيل محاكي تَدفُّق ◄</a>
-    </div>
-
-    <div class="card">
-      <div>
-        <span class="badge">Spatial Signal SDK • نموذج أولي 5.2</span>
-        <h3>وحدة الالتزام المكاني وإثبات المغادرة</h3>
-        <p>حزمة برمجية عديمة الحالة لإدارة النطاقات الجغرافية وفق ضوابط سدايا ونظام حماية البيانات الشخصية (PDPL).</p>
-        <ul>
-          <li>معالجة في الذاكرة المتطايرة وحذف الإحداثيات الخام فوراً مع توقيعات HMAC-SHA256.</li>
-          <li>نطاق عازل (500م) لمنع الإنذارات الكاذبة بالأنفاق وكشف تزييف الموقع (Anti-Spoofing).</li>
-          <li>إحالة للمراجعة البشرية فقط (بما فيها مهلة البطارية 3%) دون مخالفات آلية.</li>
-        </ul>
+      <div class="value">
+        <h4>جاهزية ميدانية</h4>
+        <p>حلول تعمل تحت الضغط وضعف الشبكة، مع مزامنة تلقائية عند عودة الاتصال.</p>
       </div>
-      <a class="btn teal" href="web/simulator_v3.html">تشغيل محاكي الالتزام المكاني ◄</a>
+      <div class="value">
+        <h4>نماذج إيرادات متنوعة</h4>
+        <p>ترخيص حكومي، اشتراك مؤسسي سحابي، وحلول مباشرة للأفراد.</p>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="disclosure">
-    <strong>إفصاح منهجي:</strong> البيانات والسيناريوهات المعروضة في المحاكي هي بيانات محاكاة تركيبية لأغراض العرض التقني، وتعمل المنظومات بصفة استشارية بحتة قيد التقييم الميداني والمراجعة النظامية.
-  </div>
-
-  <div class="cta-box" id="contact">
-    <h2>شراكات الابتكار والبحث والتطوير</h2>
-    <p>نرحب بالتواصل مع الجهات الحكومية، حاضنات الأعمال، والمستثمرين للاطلاع على النماذج الأولية ودراسات الجدوى.</p>
-    <a class="btn" href="https://github.com">المستودع التقني (GitHub)</a>
-    <a class="btn teal" href="mailto:misbartuwaiq@gmail.com">مراسلتنا عبر البريد الإلكتروني</a>
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>هل لديك فرصة شراكة أو استثمار؟</h2>
+      <p>نتطلع للحديث مع الجهات الحكومية والمؤسسات والمستثمرين حول تطبيق حلولنا ميدانياً.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="mailto:misbartuwaiq@https://gmail.com—%20مسبار%20طويق">راسلنا بالبريد</a>
+        <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener">حساب GitHub</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer>
-  مؤسس المبادرة: <strong>حمدي فوزي الديب</strong> — جدة، المملكة العربية السعودية | البريد الرسمي: misbartuwaiq@gmail.com
-</footer>
-</body>
-</html>
+  <div class="wrap">
+    <div class="fname">مسبار طويق للابتكار — جدة، المملكة العربية السعودية</div>
+    <div>المؤسس: حمدي فوزي الديب</div>
+    <div style="margin-top:8px">
+      <a href="mailto:misbartuwaiq@gmail.com">misbartuwaiq@gmail.com</a> ·
