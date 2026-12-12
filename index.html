@@ -13,72 +13,81 @@
 
 <style>
   :root{
+    --bg:#f8fafc; --card:#ffffff; --card-hover:#f1f5f9; --line:#e2e8f0;
+    --txt:#0f172a; --muted:#475569; --brand:#0f766e; --brand-hover:#115e59;
+    --brand-soft:#ccfbf1; --brand-txt:#0f766e; --metric-bg:#f0fdfa;
+  }
+  body.dark{
     --bg:#0b1220; --card:#121b2e; --card-hover:#16223a; --line:#22304a;
-    --txt:#e8eefb; --muted:#9fb0cc; --brand:#2f9e8f; --brand-light:#5fd3c2;
+    --txt:#e8eefb; --muted:#9fb0cc; --brand:#2f9e8f; --brand-hover:#26857a;
+    --brand-soft:rgba(47,158,143,.15); --brand-txt:#5fd3c2; --metric-bg:rgba(47,158,143,.08);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:var(--bg);color:var(--txt);line-height:1.8;transition:background .25s,color .25s}
   .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
   
-  header{padding:20px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);z-index:100}
+  header{padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:100}
   .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   .logo{font-size:1.25rem;font-weight:700;letter-spacing:-0.3px}
-  .logo span{color:var(--brand-light)}
-  .nav a{color:var(--muted);text-decoration:none;font-size:.95rem;margin-inline-start:18px;transition:.2s}
-  .nav a:hover{color:var(--txt)}
+  .logo span{color:var(--brand-txt)}
+  .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500;transition:.2s}
+  .nav-links a:hover{color:var(--brand-txt)}
+  .theme-btn{background:var(--bg);border:1px solid var(--line);color:var(--txt);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.85rem;font-family:inherit}
+  .theme-btn:hover{border-color:var(--brand)}
 
-  .hero{padding:84px 0 64px;text-align:center}
-  .badge-top{display:inline-block;padding:6px 14px;border-radius:20px;background:rgba(47,158,143,.12);border:1px solid rgba(47,158,143,.3);color:var(--brand-light);font-size:.82rem;margin-bottom:20px}
+  .hero{padding:80px 0 60px;text-align:center}
+  .badge-top{display:inline-block;padding:6px 16px;border-radius:20px;background:var(--brand-soft);color:var(--brand-txt);font-size:.84rem;font-weight:600;margin-bottom:20px}
   .hero h1{font-size:2.35rem;line-height:1.35;margin-bottom:18px}
-  .hero h1 em{font-style:normal;color:var(--brand-light)}
+  .hero h1 em{font-style:normal;color:var(--brand-txt)}
   .hero p{color:var(--muted);max-width:720px;margin:0 auto 32px;font-size:1.05rem}
   .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.98rem;transition:.2s}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.98rem;transition:.2s;cursor:pointer;border:none;font-family:inherit}
   .btn-main{background:var(--brand);color:#fff}
-  .btn-main:hover{background:#26857a;transform:translateY(-1px)}
-  .btn-ghost{border:1px solid var(--line);color:var(--txt)}
+  .btn-main:hover{background:var(--brand-hover);transform:translateY(-1px)}
+  .btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
   .btn-ghost:hover{border-color:var(--brand)}
-  .btn-line{border:1px solid var(--brand);color:var(--brand-light)}
-  .btn-line:hover{background:rgba(47,158,143,.12)}
 
-  section{padding:56px 0}
+  section{padding:54px 0}
   .sec-title{font-size:1.5rem;margin-bottom:8px}
   .sec-sub{color:var(--muted);margin-bottom:32px;font-size:.95rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.25s}
-  .card:hover{background:var(--card-hover);border-color:#2e4266}
-  .tag{display:inline-block;font-size:.75rem;padding:4px 10px;border-radius:20px;background:rgba(47,158,143,.15);color:var(--brand-light);margin-bottom:14px;width:fit-content}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;transition:.25s;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+  .card:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .tag{display:inline-block;font-size:.78rem;font-weight:600;padding:4px 12px;border-radius:20px;background:var(--brand-soft);color:var(--brand-txt);margin-bottom:14px;width:fit-content}
   .card h3{font-size:1.15rem;margin-bottom:10px}
   .card p{color:var(--muted);font-size:.93rem;flex:1}
-  .metric{margin-top:16px;padding:10px 14px;border-inline-start:3px solid var(--brand);background:rgba(47,158,143,.08);border-radius:8px;font-size:.88rem;color:#cfe9e4}
-  .metric b{color:var(--brand-light);font-size:1.15rem;margin-inline-end:4px}
+  .metric{margin-top:16px;padding:10px 14px;border-inline-start:3px solid var(--brand);background:var(--metric-bg);border-radius:8px;font-size:.88rem;color:var(--txt)}
+  .metric b{color:var(--brand-txt);font-size:1.15rem;margin-inline-end:4px}
   .status{margin-top:14px;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .dot{width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block}
-  .dot-live{background:var(--brand-light);box-shadow:0 0 8px var(--brand-light)}
-  .live{color:var(--brand-light);font-weight:600}
-  .card-link{margin-top:14px;color:var(--brand-light);text-decoration:none;font-weight:600;font-size:.93rem;display:inline-flex;align-items:center;gap:4px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+  .dot-live{background:#10b981;box-shadow:0 0 8px #10b981}
+  .live{color:#059669;font-weight:700}
+  body.dark .live{color:#5fd3c2}
+  .card-link{margin-top:14px;color:var(--brand-txt);text-decoration:none;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:4px}
   .card-link:hover{text-decoration:underline}
 
   .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   .value{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-  .value h4{margin-bottom:8px;font-size:1.02rem;color:var(--brand-light)}
+  .value h4{margin-bottom:8px;font-size:1.02rem;color:var(--brand-txt)}
   .value p{color:var(--muted);font-size:.9rem}
 
   .contact{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:42px 24px}
   .contact h2{font-size:1.45rem;margin-bottom:10px}
   .contact p{color:var(--muted);margin-bottom:24px;font-size:.95rem;max-width:600px;margin-inline:auto}
-  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem}
-  footer .fname{color:var(--txt);font-weight:600;margin-bottom:6px;font-size:.95rem}
-  footer a{color:var(--brand-light);text-decoration:none}
+  .copy-msg{font-size:.85rem;color:var(--brand-txt);margin-top:12px;min-height:20px;font-weight:600}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--muted);font-size:.88rem;background:var(--card)}
+  footer .fname{color:var(--txt);font-weight:700;margin-bottom:6px;font-size:.95rem}
+  footer a{color:var(--brand-txt);text-decoration:none;font-weight:600}
   footer a:hover{text-decoration:underline}
-  .legal{margin-top:16px;font-size:.78rem;color:#7c8ba6;max-width:750px;margin-inline:auto}
+  .legal{margin-top:16px;font-size:.78rem;color:var(--muted);max-width:750px;margin-inline:auto}
 
   @media(max-width:600px){
     .hero h1{font-size:1.65rem}
     .hero{padding:56px 0 40px}
     .nav{justify-content:center}
-    .nav a{margin-inline-start:10px;margin-inline-end:10px;font-size:.85rem}
   }
 </style>
 </head>
@@ -87,12 +96,13 @@
 <header>
   <div class="wrap nav">
     <div class="logo">مسبار <span>طويق</span></div>
-    <nav>
+    <div class="nav-links">
       <a href="#gov">الجهات والمؤسسات</a>
       <a href="#family">الأسرة</a>
       <a href="#why">لماذا نحن</a>
       <a href="#contact">تواصل</a>
-    </nav>
+      <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الداكن</button>
+    </div>
   </div>
 </header>
 
@@ -101,8 +111,8 @@
   <h1>نبني حلولاً تقنية سعودية <em>عالية الموثوقية</em></h1>
   <p>نطوّر منظومات تجمع بين الذكاء الاصطناعي الاستشاري، والحوكمة الميدانية، وحماية الخصوصية، لخدمة النقل والحج وجودة حياة الأسرة.</p>
   <div class="btns">
-    <a class="btn btn-main" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة</a>
-    <a class="btn btn-line" href="mailto:misbartuwaiq@https://gmail.com—%20مسبار%20طويق">تواصل للشراكات والاستثمار</a>
+    <a class="btn btn-main" href="#contact">تواصل للشراكات والاستثمار</a>
+    <a class="btn btn-ghost" href="#gov">استكشف الحلول ↓</a>
   </div>
 </div>
 
@@ -133,7 +143,8 @@
         <h3>مِيثاق — جاهزية حملات الحج</h3>
         <p>نظام موحد لإدارة جاهزية الحملات والتسكين والتفويج في المشاعر المقدسة، يعمل ميدانياً دون إنترنت مع مزامنة تلقائية.</p>
         <div class="metric"><b>100%</b> عمل ميداني دون اتصال</div>
-        <div class="status"><span class="dot"></span> الحالة: نموذج أولي</div>
+        <div class="status"><span class="dot dot-live"></span> الحالة: <span class="live">متاح للتجربة</span></div>
+        <a class="card-link" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
       </div>
 
     </div>
@@ -179,21 +190,3 @@
 </section>
 
 <section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2>هل لديك فرصة شراكة أو استثمار؟</h2>
-      <p>نتطلع للحديث مع الجهات الحكومية والمؤسسات والمستثمرين حول تطبيق حلولنا ميدانياً.</p>
-      <div class="btns">
-        <a class="btn btn-main" href="mailto:misbartuwaiq@https://gmail.com—%20مسبار%20طويق">راسلنا بالبريد</a>
-        <a class="btn btn-ghost" href="https://github.com" target="_blank" rel="noopener">حساب GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="fname">مسبار طويق للابتكار — جدة، المملكة العربية السعودية</div>
-    <div>المؤسس: حمدي فوزي الديب</div>
-    <div style="margin-top:8px">
-      <a href="mailto:misbartuwaiq@gmail.com">misbartuwaiq@gmail.com</a> ·
