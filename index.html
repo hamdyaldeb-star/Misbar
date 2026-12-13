@@ -1,376 +1,64 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>مسبار طويق للابتكار | حلول تقنية سعودية عالية الموثوقية</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مِيثاق — إدارة التسكين والتفويج لحملات الحج دون إنترنت | مسبار طويق</title><meta name="description" content="مِيثاق منظومة ميدانية لحملات الحج: تسكين وتفويج في المشاعر المقدسة تعمل دون اتصال وتتزامن تلقائيًا.">
+<meta property="og:title" content="مِيثاق — إدارة التسكين والتفويج لحملات الحج دون إنترنت | مسبار طويق"><meta property="og:description" content="مِيثاق منظومة ميدانية لحملات الحج: تسكين وتفويج في المشاعر المقدسة تعمل دون اتصال وتتزامن تلقائيًا.">
+<meta property="og:image" content="assets/og.png"><meta property="og:locale" content="ar_SA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --line: #e2e8f0;
-    --txt: #0f172a;
-    --muted: #475569;
-    --brand: #0f766e;
-    --brand-hover: #0d5e57;
-    --soft: #ccfbf1;
-    --radius: 16px;
-    --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
-  }
-  body.dark {
-    --bg: #0b1220;
-    --card: #121b2e;
-    --line: #22304a;
-    --txt: #e8eefb;
-    --muted: #9fb0cc;
-    --brand: #5fd3c2;
-    --brand-hover: #4bc0af;
-    --soft: rgba(47, 158, 143, 0.15);
-    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-  }
-  body {
-    font-family: "Segoe UI", Tahoma, "Noto Kufi Arabic", system-ui, sans-serif;
-    background: var(--bg);
-    color: var(--txt);
-    line-height: 1.7;
-    overflow-x: hidden;
-    transition: background 0.25s ease, color 0.25s ease;
-  }
-  .wrap {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 clamp(16px, 4vw, 32px);
-  }
+:root{--bg:#f7f8fa;--fg:#14202b;--card:#fff;--pri:#0b7a4b;--mut:#5b6b78;--bd:#e2e7ec}
+[data-theme=dark]{--bg:#0e1419;--fg:#e8eef3;--card:#16202a;--pri:#2fc98a;--mut:#9fb0be;--bd:#26343f}
+*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.8}
+a{color:var(--pri)}header,section,footer{max-width:1000px;margin:auto;padding:24px}
+nav{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav div{display:flex;gap:16px;align-items:center}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tag{font-size:.8rem;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.stat{font-size:1.8rem;font-weight:800;color:var(--pri)}small,.mut{color:var(--mut)}
+img,video,iframe{max-width:100%;border-radius:12px}
+</style></head><body>
+<header><nav><strong>مسبار طويق للابتكار</strong><div>
+<a href="index.html#mithaq">مِيثاق</a><a href="index.html#tadaffuq">تدفّق</a><a href="index.html#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="index.html#contact">تواصل</a>
+<button class="btn sec" id="th" aria-label="تبديل المظهر">🌓</button></div></nav></header>
 
-  /* الشريط العلوي المتجاوب */
-  header {
-    background: var(--card);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .brand-logo {
-    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: clamp(10px, 2vw, 20px);
-  }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover {
-    color: var(--brand);
-  }
+<section><span class="tag">جدة · رؤية 2030</span>
+<h1>نُنظّم تسكين وتفويج حملات الحج في المشاعر، حتى عند انقطاع الإنترنت</h1>
+<p class="mut">مِيثاق منظومة ميدانية تعمل دون اتصال وتزامن بياناتها تلقائيًا عند عودة الشبكة، وتحفظ خصوصية الحجاج.</p>
+<p><a class="btn" href="https://mithaq-hajj.onrender.com/ui/" id="tryBtn" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
+<a class="btn sec" href="#contact">تواصل للشراكات</a></p>
+<small id="warm" class="mut">ملاحظة: قد يستغرق التشغيل الأول للنسخة التجريبية نحو دقيقة.</small></section>
 
-  /* القسم الترحيبي (Hero) */
-  .hero {
-    text-align: center;
-    padding: clamp(40px, 8vw, 80px) 0 clamp(32px, 6vw, 56px);
-  }
-  .hero h1 {
-    font-size: clamp(1.65rem, 4.5vw, 2.6rem);
-    line-height: 1.35;
-    margin: 16px 0;
-    font-weight: 800;
-  }
-  .hero p {
-    color: var(--muted);
-    font-size: clamp(0.95rem, 2vw, 1.12rem);
-    max-width: 680px;
-    margin: 0 auto 28px;
-  }
-  .hero-actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+<section id="mithaq"><h2>مِيثاق — جاهزية الحملات</h2>
+<div class="grid"><div class="card">
+<video controls preload="none" poster="assets/mithaq-poster.jpg"><source src="assets/mithaq-demo.mp4" type="video/mp4"></video>
+<small class="mut">فيديو توضيحي (٦٠–٩٠ ثانية)</small></div>
+<div class="card"><img src="assets/mithaq-ui.webp" alt="واجهة مِيثاق لتسكين وتفويج الحملات" loading="lazy" width="600" height="400"></div></div>
+<h3>نتائج التجربة</h3><div class="grid">
+<div class="card"><div class="stat">[X]</div>حملة/جهة جرّبت المنظومة</div>
+<div class="card"><div class="stat">[Y]%</div>اختصار زمن التسكين مقارنة بالطريقة الورقية</div>
+<div class="card"><div class="stat">[Z]</div>سجل تمت مزامنته دون فقد بيانات</div></div>
+<small class="mut">تُستبدل الأرقام بنتائج تجربة حقيقية موثّقة قبل النشر؛ لا تنشر رقمًا لم تقِسه.</small>
+<ul><li>عمل دون اتصال مع مزامنة تلقائية وحل تعارضات التعديل.</li><li>بيانات تجريبية جاهزة للاستعراض.</li><li>تصميم يراعي مبادئ حماية البيانات الشخصية (PDPL) — انظر <a href="privacy.html">سياسة الخصوصية</a>.</li></ul></section>
 
-  /* الأزرار المتجاوبة */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 24px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 700;
-    cursor: pointer;
-    border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--txt);
-    font-family: inherit;
-    font-size: 0.95rem;
-    min-height: 44px;
-    transition: all 0.2s ease;
-  }
-  .btn:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow);
-  }
-  .btn-primary {
-    background: var(--brand);
-    color: #ffffff;
-    border-color: var(--brand);
-  }
-  body.dark .btn-primary {
-    color: #0b1220;
-  }
-  .btn-primary:hover {
-    background: var(--brand-hover);
-    border-color: var(--brand-hover);
-  }
-  .btn-theme {
-    padding: 6px 12px;
-    min-height: 36px;
-    font-size: 0.82rem;
-    border-radius: 8px;
-  }
+<section id="tadaffuq"><h2>تدفّق — إدارة الحشود <span class="tag">محاكي تجريبي</span></h2>
+<div class="card">توصيات قابلة للتفسير لرفع انسيابية الحافلات، مع سياج جغرافي ديناميكي دون تعديل البنية التحتية. المنتج حاليًا في مرحلة محاكاة، ونبحث عن شريك تشغيلي لتجربة ميدانية.
+<p><small class="mut">نتيجة المحاكاة: [يُضاف سيناريو ورقم تحسّن موثّق]</small></p></div></section>
 
-  /* شبكة البطاقات المرنة للكمبيوتر والهاتف */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-    gap: clamp(16px, 3vw, 24px);
-    margin: 24px 0 48px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: clamp(20px, 3.5vw, 28px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-  .card:hover {
-    border-color: var(--brand);
-  }
-  .tag {
-    display: inline-block;
-    background: var(--soft);
-    color: var(--brand);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    width: fit-content;
-    margin-bottom: 12px;
-  }
-  .card h3 {
-    font-size: clamp(1.15rem, 2.2vw, 1.3rem);
-    margin-bottom: 10px;
-  }
-  .card p {
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  .metric {
-    background: var(--soft);
-    color: var(--txt);
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin: 18px 0 14px;
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-  .foot-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    border-top: 1px solid var(--line);
-    padding-top: 14px;
-    font-size: 0.88rem;
-  }
-  .link-go {
-    color: var(--brand);
-    font-weight: 800;
-    text-decoration: none;
-    cursor: pointer;
-    padding: 4px 0;
-  }
-  .link-go:hover {
-    text-decoration: underline;
-  }
+<section id="roadmap"><h2>خارطة الطريق</h2>
+<div class="grid"><div class="card"><span class="tag">قريبًا</span><h3>وحدة الالتزام المكاني</h3><p class="mut">تحقق جغرافي لحظي في الذاكرة دون تخزين الإحداثيات. قيد التطوير.</p></div>
+<div class="card"><span class="tag">لاحقًا</span><h3>مِيرة — التموين الذكي</h3><p class="mut">منتج للأسرة مؤجَّل حتى استقرار منتجات الجهات.</p></div></div></section>
 
-  /* صندوق التواصل */
-  .box-contact {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: clamp(28px, 5vw, 48px) clamp(18px, 4vw, 32px);
-    text-align: center;
-    margin: 40px 0 56px;
-    box-shadow: var(--shadow);
-  }
-  .box-contact h2 {
-    font-size: clamp(1.3rem, 3vw, 1.75rem);
-  }
-  .box-contact p {
-    color: var(--muted);
-    margin: 12px auto 24px;
-    max-width: 540px;
-    font-size: 0.98rem;
-  }
-  .contact-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
+<section id="contact"><h2>تواصل للشراكات والاستثمار</h2>
+<p>نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
+<a class="btn" href="mailto:info@YOUR-DOMAIN.sa">info@YOUR-DOMAIN.sa</a> <button class="btn sec" id="cp">نسخ الإيميل</button></section>
 
-  /* التذييل */
-  footer {
-    text-align: center;
-    padding: 28px 0;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.86rem;
-    background: var(--card);
-  }
-
-  /* تحسينات مخصصة لشاشات الهواتف الصغيرة */
-  @media (max-width: 540px) {
-    .hero-actions .btn,
-    .contact-actions .btn {
-      width: 100%;
-    }
-    .nav-links a {
-      display: none;
-    }
-  }
-</style>
-</head>
-<body>
-<header>
-  <div class="wrap nav">
-    <div class="brand-logo">مسبار <span style="color:var(--brand)">طويق</span></div>
-    <div class="nav-links">
-      <a href="#solutions">المنظومات</a>
-      <a href="#contact">تواصل</a>
-      <button class="btn btn-theme" onclick="document.body.classList.toggle('dark')">تبديل المظهر 🌓</button>
-    </div>
-  </div>
-</header>
-
-<main class="wrap">
-  <section class="hero">
-    <span class="tag">جدة • رؤية 2030</span>
-    <h1>حلول تقنية سعودية <span style="color:var(--brand)">عالية الموثوقية</span></h1>
-    <p>منظومات ذكاء اصطناعي استشاري وحوكمة ميدانية تحفظ الخصوصية لخدمة النقل والحج والأسرة.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#contact">تواصل للشراكات</a>
-      <a class="btn" href="#solutions">استكشف الحلول ↓</a>
-    </div>
-  </section>
-
-  <section id="solutions" class="grid">
-    <article class="card">
-      <div>
-        <span class="tag">الجهات • النقل</span>
-        <h3>تَدفُّق — إدارة الحشود</h3>
-        <p>رفع انسيابية الحافلات بتوصيات قابلة للتفسير وسياج جغرافي ديناميكي دون تعديل البنية التحتية.</p>
-      </div>
-      <div>
-        <div class="metric">500 م نطاق سياج جغرافي</div>
-        <div class="foot-card"><span>الحالة: محاكي تجريبي</span></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <span class="tag">الجهات • الخصوصية</span>
-        <h3>وحدة الالتزام المكاني</h3>
-        <p>تحقق جغرافي لحظي في الذاكرة دون تخزين الإحداثيات، متوافق مع مبادئ حماية البيانات (PDPL).</p>
-      </div>
-      <div>
-        <div class="metric">0 إحداثيات مخزّنة</div>
-        <div class="foot-card"><span>الحالة: قيد التطوير</span></div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <span class="tag">المؤسسات • الحج</span>
-        <h3>مِيثاق — جاهزية الحملات</h3>
-        <p>إدارة التسكين والتفويج في المشاعر المقدسة ميدانياً دون اتصال بالإنترنت مع مزامنة تلقائية.</p>
-      </div>
-      <div>
-        <div class="metric">100% عمل دون اتصال</div>
-        <div class="foot-card">
-          <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
-          <a id="link-mithaq" class="link-go" target="_blank" rel="noopener">جرّب مِيثاق ←</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <span class="tag">الأسرة • متاح الآن</span>
-        <h3>مِيرة — التموين الذكي</h3>
-        <p>ربط الميزانية الشهرية بخطة التسوق ومقارنة الأسعار والمسافات بمشاركة عائلية دون بيانات بنكية.</p>
-      </div>
-      <div>
-        <div class="metric">0 بيانات بنكية مطلوبة</div>
-        <div class="foot-card">
-          <span style="color:var(--brand);font-weight:700">● متاح للتجربة</span>
-          <a id="link-mirah" class="link-go" target="_blank" rel="noopener">جرّب مِيرة ←</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section id="contact" class="box-contact">
-    <h2>تواصل للشراكات والاستثمار</h2>
-    <p>نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
-    <div class="contact-actions">
-      <a class="btn btn-primary" href="mailto:misbartuwaiq@gmail.com">راسلنا بالإيميل</a>
-      <button class="btn" onclick="navigator.clipboard.writeText('misbartuwaiq@gmail.com');this.textContent='✓ تم نسخ الإيميل'">نسخ الإيميل</button>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p><strong>مسبار طويق للابتكار</strong> — جدة، المملكة العربية السعودية</p>
-    <p style="margin-top:6px">جميع الحقوق محفوظة © 2026</p>
-  </div>
-</footer>
-
+<footer><hr><small>© مسبار طويق للابتكار — جدة، السعودية · <a href="privacy.html">سياسة الخصوصية</a> · <a href="about.html">من نحن</a></small></footer>
 <script>
-  document.getElementById('link-mithaq').href = ['https://', 'mithaq-hajj', '.', 'onrender', '.', 'com', '/ui/'].join('');
-  document.getElementById('link-mirah').href = ['https://', 'mira-app-61f5', '.', 'onrender', '.', 'com', '/'].join('');
-</script>
-</body>
-</html>
+const r=document.documentElement,s=localStorage.getItem('t');if(s)r.dataset.theme=s;
+document.getElementById('th').onclick=()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;localStorage.setItem('t',n)};
+
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText('info@YOUR-DOMAIN.sa');
+fetch('https://mithaq-hajj.onrender.com/ui/',{mode:'no-cors'}).catch(()=>{});
+
+</script></body></html>
