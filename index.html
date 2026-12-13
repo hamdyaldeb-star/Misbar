@@ -7,16 +7,21 @@
 <style>
 :root{--bg:#f7f8fa;--fg:#14202b;--card:#fff;--pri:#0b7a4b;--mut:#5b6b78;--bd:#e2e7ec}
 [data-theme=dark]{--bg:#0e1419;--fg:#e8eef3;--card:#16202a;--pri:#2fc98a;--mut:#9fb0be;--bd:#26343f}
-*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.8}
-a{color:var(--pri)}header,section,footer{max-width:1000px;margin:auto;padding:24px}
-nav{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav div{display:flex;gap:16px;align-items:center}
-.btn{display:inline-block;padding:12px 22px;border-radius:10px;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+*{box-sizing:border-box}body{margin:0;font-family:'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75}
+a{color:var(--pri);text-decoration:none}header,section,footer{max-width:1040px;margin:auto;padding:16px 20px}
+header{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--bd)}
+nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav div{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,3.5vw,2.3rem);line-height:1.35;margin:10px 0 12px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;background:var(--pri);color:#0e1419;text-decoration:none;font-weight:700;border:0;cursor:pointer}
 .btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin:14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .tag{font-size:.8rem;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
-.stat{font-size:1.8rem;font-weight:800;color:var(--pri)}small,.mut{color:var(--mut)}
-img,video,iframe{max-width:100%;border-radius:12px}
+.stat{font-size:1.75rem;font-weight:800;color:var(--pri)}small,.mut{color:var(--mut)}
+img,video,iframe{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+@media(max-width:600px){header,section,footer{padding:14px 16px}.btn{padding:10px 16px;font-size:.95rem}}
+</style>
+
 </style></head><body>
 <header><nav><strong>مسبار طويق للابتكار</strong><div>
 <a href="index.html#mithaq">مِيثاق</a><a href="index.html#tadaffuq">تدفّق</a><a href="index.html#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="index.html#contact">تواصل</a>
