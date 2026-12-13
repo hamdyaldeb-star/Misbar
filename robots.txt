@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://YOUR-DOMAIN.sa/sitemap.xml
+Sitemap: https://hamdyaldeb-star.github.io/Misbar/sitemap.xml
+
