@@ -27,19 +27,36 @@ small,.mut{color:var(--mut)}
 img,video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#090d11;border-radius:10px;display:block}
 @media(max-width:600px){header,section,footer{padding:10px 14px}.btn{padding:9px 14px;font-size:.9rem}}
   .dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media(max-width:720px){.dual{grid-template-columns:1fr}}.pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}.pcard.mira{border:1.5px solid #c9a24b;box-shadow:0 6px 20px rgba(201,162,75,.12)}.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag.beta{background:#fbf7ed;color:#8a6a21;border-color:#c9a24b;font-weight:700}.vposter{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:#090d11;border:1px solid var(--bd);margin-top:auto}.vposter img{opacity:.88;transition:.2s}.vposter:hover img{opacity:1;transform:scale(1.02)}.vplay{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:rgba(15,61,46,.92);color:#fff;border:1px solid #c9a24b;padding:9px 16px;border-radius:99px;font-size:.9rem;font-weight:700}.cacts{display:flex;gap:8px;flex-wrap:wrap}.vmodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;align-items:center;justify-content:center;padding:16px}.vmodal.on{display:flex}.vbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;max-width:700px;width:100%;padding:14px}.vhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.vhead button{background:transparent;border:1px solid var(--bd);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer}
-      <div class="cacts">
-                    <a class="btn" href="https://onrender.com" id="tryBtn" target="_blank" rel="noopener">جرّب مِيثاق</a>
+ </style></head><body>
 
+<header><nav><strong>مسبار طويق للابتكار</strong><div>
+<a href="#mithaq">مِيثاق</a><a href="#mira">مِيرة</a><a href="#tadaffuq">تدفّق</a><a href="#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="#contact">تواصل</a>
+<button class="btn sec" id="th" aria-label="تبديل المظهر">🌓</button></div></nav></header>
+
+<section class="hero">
+  <span class="tag">مسبار طويق للابتكار — جدة</span>
+  <h1>حلول رقمية من جدة لمشاكل يومية وميدانية حقيقية</h1>
+  <p class="mut">نطوّر تطبيقات عملية تجمع بين دقة البيانات وسهولة الاستخدام للجهات والأسر.</p>
+  <div class="dual">
+    <article class="pcard">
+      <div class="ctop"><span class="tag">متاح للتجربة</span><span class="tag">للجهات والحملات</span></div>
+      <h2>مِيثاق — إدارة التسكين والتفويج</h2>
+      <p class="mut">جاهزية ميدانية وإدارة تشغيلية متكاملة لحملات الحج دون اتصال بالإنترنت وتزامن تلقائي عند عودة الشبكة.</p>
+      <div class="vposter" onclick="openVid('assets/mithaq-demo.mp4','عرض تعريفي: مِيثاق (36 ثانية)')">
+        <img src="assets/mithaq-ui.jpg" alt="فيديو مِيثاق" loading="lazy" width="600" height="340">
+        <span class="vplay">▶ شاهد الفيديو (36 ث)</span>
+      </div>
+      <div class="cacts">
+       <a class="btn" href="https://onrender.com" id="tryBtn" target="_blank" rel="noopener">جرّب مِيثاق</a>
         <a class="btn sec" href="#mithaq">التفاصيل</a>
       </div>
     </article>
-
     <article class="pcard mira">
       <div class="ctop"><span class="tag beta">Beta • نسخة تجريبية</span><span class="tag">للأسر والأفراد</span></div>
       <h2>مِيرة — التموين الذكي</h2>
       <p class="mut">تموين أذكى وميزانية أوضح؛ قارن أسعار متاجر جدة، ووزّع سلتك على أوفر متجرين، وشارك القائمة مع عائلتك.</p>
       <div class="vposter" onclick="openVid('assets/mira-demo.mp4','عرض تعريفي: مِيرة — التموين الذكي')">
-         <img src="assets/mira-ui.jpg" alt="فيديو مِيرة" loading="lazy" width="600"
+         <img src="assets/mira-ui.jpg" alt="فيديو مِيرة" loading="lazy" width="600">
         <span class="vplay">▶ شاهد الفيديو</span>
       </div>
       <div class="cacts">
