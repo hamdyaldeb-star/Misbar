@@ -32,6 +32,7 @@ h2{font-size:1.35rem;margin:4px 0 12px}
 small,.mut{color:var(--mut)}
 img,video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#090d11;border-radius:10px;display:block}
 @media(max-width:600px){header,section,footer{padding:10px 14px}.btn{padding:9px 14px;font-size:.9rem}}
+  .dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media(max-width:720px){.dual{grid-template-columns:1fr}}.pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}.pcard.mira{border:1.5px solid #c9a24b;box-shadow:0 6px 20px rgba(201,162,75,.12)}.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag.beta{background:#fbf7ed;color:#8a6a21;border-color:#c9a24b;font-weight:700}.vposter{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:#090d11;border:1px solid var(--bd)}.vposter img{opacity:.88;transition:.2s}.vposter:hover img{opacity:1;transform:scale(1.02)}.vplay{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:rgba(15,61,46,.92);color:#fff;border:1px solid #c9a24b;padding:9px 16px;border-radius:99px;font-size:.9rem;font-weight:700}.cacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.vmodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;align-items:center;justify-content:center;padding:16px}.vmodal.on{display:flex}.vbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;max-width:700px;width:100%;padding:14px}.vhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.vhead button{background:transparent;border:1px solid var(--bd);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer}
 </style></head><body>
 
 <header><nav><strong>مسبار طويق للابتكار</strong><div>
@@ -52,7 +53,8 @@ img,video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#090d11;bor
         <span class="vplay">▶ شاهد الفيديو (36 ث)</span>
       </div>
       <div class="cacts">
-        <a class="btn" href="https://onrender.com" id="tryBtn" target="_blank" rel="noopener">جرّب مِيثاق</a>
+                    <a class="btn" href="https://onrender.com" id="tryBtn" target="_blank" rel="noopener">جرّب مِيثاق</a>
+
         <a class="btn sec" href="#mithaq">التفاصيل</a>
       </div>
     </article>
@@ -66,7 +68,7 @@ img,video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#090d11;bor
         <span class="vplay">▶ شاهد الفيديو</span>
       </div>
       <div class="cacts">
-        <a class="btn" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة الآن</a>
+                    <a class="btn" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِيرة الآن</a>
         <a class="btn sec" href="#mira">التفاصيل</a>
       </div>
     </article>
@@ -111,4 +113,18 @@ const r=document.documentElement,s=localStorage.getItem('t');if(s)r.dataset.them
 document.getElementById('th').onclick=()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;localStorage.setItem('t',n)};
 document.getElementById('cp').onclick=()=>navigator.clipboard.writeText('misbartuwaiq@gmail.com');
 ['https://mithaq-hajj.onrender.com/ui/','https://mira-app-61f5.onrender.com/'].forEach(u=>fetch(u,{mode:'no-cors'}).catch(()=>{}));
-</script></body></html>
+</script>
+
+<div id="vidModal" class="vmodal" onclick="if(event.target===this)closeVid()">
+  <div class="vbox">
+    <div class="vhead"><strong id="vidTitle">عرض تعريفي</strong><button type="button" onclick="closeVid()" aria-label="إغلاق">✕</button></div>
+    <video id="vidPlayer" controls preload="none" playsinline style="width:100%;border-radius:10px;background:#000"></video>
+  </div>
+</div>
+<script>
+function openVid(src,title){const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');document.getElementById('vidTitle').textContent=title;v.src=src;m.classList.add('on');v.play().catch(()=>{})}
+function closeVid(){const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');v.pause();v.removeAttribute('src');m.classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVid()});
+</script>
+</body></html>
+
