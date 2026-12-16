@@ -1,75 +1,153 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محاكي مسبار وتدفّق الاستشاري v5.2</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="simulator.css">
-<script src="simulator.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1419">
+<title>مسبار طويق للابتكار — حلول رقمية من جدة</title>
+<meta name="description" content="مسبار طويق للابتكار: تطبيقات عملية للأفراد والجهات.">
+<link rel="canonical" href="https://hamdyaldeb-star.github.io/Misbar/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7a4b'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='bold' fill='%23fff' text-anchor='middle'>م</text></svg>">
+<meta property="og:url" content="https://hamdyaldeb-star.github.io/Misbar/">
+<meta property="og:title" content="مسبار طويق للابتكار — جدة">
+<meta property="og:image" content="https://hamdyaldeb-star.github.io/Misbar/assets/mira-ui.jpg">
+<meta property="og:description" content="حلول رقمية من جدة: مِيثاق لإدارة حملات الحج، ومِيرة للتموين الذكي.">
+<script>try{var t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8fa;--fg:#14202b;--card:#fff;--pri:#0b7a4b;--mut:#5b6b78;--bd:#e2e7ec}
+[data-theme=dark]{--bg:#0e1419;--fg:#e8eef3;--card:#16202a;--pri:#2fc98a;--mut:#9fb0be;--bd:#26343f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans Arabic',Tajawal,system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-decoration:none}
+header,section,footer{max-width:1080px;margin:auto;padding:12px 20px}
+header{padding:10px 20px;border-bottom:1px solid var(--bd)}
+nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav div{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.3;margin:6px 0 8px}
+h2{font-size:1.35rem;margin:4px 0 12px}
+h3{font-size:1.05rem;margin:0 0 6px}
+.hero{padding-top:16px;padding-bottom:8px}
+.hero p{margin:6px 0 12px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;background:var(--pri);color:#fff;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:.95rem}
+[data-theme=dark] .btn{color:#0e1419}
+.btn.sec{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.tag{font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.stat{font-size:1.65rem;font-weight:800;color:var(--pri)}
+small,.mut{color:var(--mut)}
+img,video{width:100%;height:165px;object-fit:cover;background:#090d11;border-radius:10px;display:block}
+@media(max-width:600px){header,section,footer{padding:10px 14px}.btn{padding:9px 14px;font-size:.9rem}}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media(max-width:720px){.dual{grid-template-columns:1fr}}
+.pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pcard.mira{border:1.5px solid #c9a24b;box-shadow:0 6px 20px rgba(201,162,75,.12)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag.beta{background:#fbf7ed;color:#8a6a21;border-color:#c9a24b;font-weight:700}
+[data-theme=dark] .tag.beta{background:#2a2416;color:#e6c977;border-color:#8a6a21}
+.vposter{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;background:#090d11;border:1px solid var(--bd);margin-top:auto;padding:0;width:100%;font-family:inherit;text-align:inherit;display:block}
+.vposter img{opacity:.88;transition:.2s}
+.vposter:hover img,.vposter:focus-visible img{opacity:1;transform:scale(1.02)}
+.vposter:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.vplay{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:rgba(15,61,46,.92);color:#fff;border:1px solid #c9a24b;padding:9px 16px;border-radius:99px;font-size:.9rem;font-weight:700}
+.cacts{display:flex;gap:8px;flex-wrap:wrap}
+.vmodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;align-items:center;justify-content:center;padding:16px}
+.vmodal.on{display:flex}
+.vbox{background:var(--card);border:1px solid var(--bd);border-radius:14px;max-width:700px;width:100%;padding:14px}
+.vhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.vhead button{background:transparent;border:1px solid var(--bd);color:var(--fg);width:32px;height:32px;border-radius:50%;cursor:pointer}
+</style>
 </head>
 <body>
-<header class="header">
-  <div>
-    <h1>مسبار وتدفّق — المحاكي الاستشاري v5.2</h1>
-    <p class="sub">كل رقم في هذه الصفحة محسوب لحظياً من المحركات الفعلية عبر واجهة الخادم. لا توجد نتائج مكتوبة مسبقاً.</p>
-  </div>
-  <div class="badges">
-    <span class="badge">استشاري فقط</span>
-    <span class="badge">لا مخالفات آلية</span>
-    <span class="badge warn">نموذج أولي غير معتمد</span>
-  </div>
-</header>
+<header><nav><strong>مسبار طويق للابتكار</strong><div>
+<a href="#mithaq">مِيثاق</a><a href="#mira">مِيرة</a><a href="#tadaffuq">تدفّق</a><a href="#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="#contact">تواصل</a>
+<button type="button" class="btn sec" id="th" aria-label="تبديل المظهر">🌓</button></div></nav></header>
 
-<div class="banner" role="note">
-  <strong>تنبيه منهجي:</strong> السيناريوهات بيانات اصطناعية. المنطقة الجغرافية المستخدمة تجريبية وليست حدوداً رسمية.
-  العتبات غير معايرة على بيانات تشغيل حقيقية. مؤشرات الانبعاثات حدود عليا تقديرية وليست قياساً.
+<section class="hero">
+  <span class="tag">مسبار طويق للابتكار — جدة</span>
+  <h1>حلول رقمية من جدة لمشاكل يومية وميدانية حقيقية</h1>
+  <p class="mut">نطوّر تطبيقات عملية تجمع بين دقة البيانات وسهولة الاستخدام للجهات والأسر.</p>
+  <div class="dual">
+    <article class="pcard">
+      <div class="ctop"><span class="tag">متاح للتجربة</span><span class="tag">للجهات والحملات</span></div>
+      <h2>مِيثاق — إدارة التسكين والتفويج</h2>
+      <p class="mut">جاهزية ميدانية وإدارة تشغيلية متكاملة لحملات الحج دون اتصال بالإنترنت وتزامن تلقائي عند عودة الشبكة.</p>
+      <button type="button" class="vposter" aria-label="تشغيل الفيديو التعريفي لتطبيق مِيثاق (36 ثانية)" onclick="openVid('assets/mithaq-demo.mp4','عرض تعريفي: مِيثاق (36 ثانية)')">
+        <img src="assets/mithaq-ui.jpg" alt="لقطة من واجهة مِيثاق" loading="lazy" width="600" height="340">
+        <span class="vplay">▶ شاهد الفيديو (36 ث)</span>
+      </button>
+      <div class="cacts">
+        <a class="btn" href="https://mithaq-hajj.onrender.com/ui/" target="_blank" rel="noopener">جرّب مِيثاق</a>
+        <a class="btn sec" href="#mithaq">التفاصيل</a>
+      </div>
+    </article>
+    <article class="pcard mira">
+      <div class="ctop"><span class="tag beta">Beta • نسخة تجريبية</span><span class="tag">للأسر والأفراد</span></div>
+      <h2>مِيرة — التموين الذكي</h2>
+      <p class="mut">تموين أذكى وميزانية أوضح؛ قارن أسعار متاجر جدة، ووزّع سلتك على أوفر متجرين، وشارك القائمة مع عائلتك.</p>
+      <button type="button" class="vposter" aria-label="تشغيل الفيديو التعريفي لتطبيق مِيرة — التموين الذكي" onclick="openVid('assets/mira-demo.mp4','عرض تعريفي: مِيرة — التموين الذكي')">
+        <img src="assets/mira-ui.jpg" alt="لقطة من واجهة مِيرة" loading="lazy" width="600" height="340">
+        <span class="vplay">▶ شاهد الفيديو</span>
+      </button>
+      <div class="cacts">
+        <a class="btn" href="https://mira-app-61f5.onrender.com/" target="_blank" rel="noopener">جرّب مِيرة الآن</a>
+        <a class="btn sec" href="#mira">التفاصيل</a>
+      </div>
+    </article>
+  </div>
+  <small class="mut" style="display:block;margin-top:10px">* ملاحظة: قد يستغرق التشغيل الأول للنسخة التجريبية نحو دقيقة لإيقاظ الخادم.</small>
+</section>
+
+<section id="mithaq"><span class="tag">حلول الجهات والحملات</span><h2>مِيثاق — جاهزية الحملات <span class="tag">متاح للتجربة</span></h2>
+<h3>مؤشرات الأداء التقنية</h3><div class="grid">
+<div class="card"><div class="stat">0 ثانية</div>زمن الاستجابة دون اتصال</div>
+<div class="card"><div class="stat">تشفير محلي</div>للبيانات قبل المزامنة التلقائية</div>
+<div class="card"><div class="stat">+500</div>سجل تمت محاكاته دون فقد بيانات</div></div>
+<small class="mut">نتائج اختبارات محاكاة داخلية على النسخة التجريبية، وليست قياسات ميدانية.</small>
+<ul><li>عمل دون اتصال مع مزامنة تلقائية وحل تعارضات التعديل.</li><li>بيانات تجريبية جاهزة للاستعراض.</li><li>تصميم يراعي مبادئ حماية البيانات الشخصية (PDPL) — انظر <a href="privacy.html">سياسة الخصوصية</a>.</li></ul></section>
+
+<section id="mira">
+  <span class="tag beta">Beta • قيد الإطلاق</span>
+  <h2>مِيرة — كيف تدير تموين الأسرة وميزانيتها بذكاء؟</h2>
+  <div class="grid">
+    <div class="card"><h3>🛒 مقارنة الأسعار وتوزيع السلة</h3><p class="mut">مقارنة أسعار الأصناف الأساسية بين متاجر جدة (بندة، الدانوب، العثيم، التميمي، لولو) وتوزيع المشتريات على أوفر متجرين مع حساب تكلفة المشوار.</p></div>
+    <div class="card"><h3>📊 إدارة المخزون والميزانية</h3><p class="mut">متابعة المتوفر في المنزل لتجنب التكرار، وخصم المشتريات تلقائياً من بنود الميزانية الشهرية بضغطة واحدة.</p></div>
+    <div class="card"><h3>👨‍👩‍👧‍👦 قائمة عائلية مشتركة</h3><p class="mut">مشاركة قائمة الاحتياجات بين أفراد الأسرة عبر رمز دعوة خاص لتحديث المطلوب قبل التسوق، مع دعم التثبيت كتطبيق (PWA).</p></div>
+  </div>
+</section>
+
+<section id="tadaffuq"><h2>تدفّق — إدارة الحشود <span class="tag">محاكي تجريبي</span></h2>
+<div class="card">توصيات قابلة للتفسير لرفع انسيابية الحافلات، مع سياج جغرافي ديناميكي دون تعديل البنية التحتية. المنتج حاليًا في مرحلة محاكاة، ونبحث عن شريك تشغيلي لتجربة ميدانية.
+<p><small class="mut">نتيجة المحاكاة: اختبار سيناريو تفويج الحافلات ضمن سياج جغرافي (500 م) مع توصيات لحظية لتقليل التكدس.</small></p></div></section>
+
+<section id="roadmap"><h2>خارطة الطريق</h2>
+<div class="grid"><div class="card"><span class="tag">قريبًا</span><h3>وحدة الالتزام المكاني</h3><p class="mut">تحقق جغرافي لحظي في الذاكرة دون تخزين الإحداثيات. قيد التطوير.</p></div></div></section>
+
+<section id="contact"><h2>تواصل للشراكات والاستثمار</h2>
+<p>نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
+<a class="btn" href="mailto:misbartuwaiq@gmail.com">misbartuwaiq@gmail.com</a> <button type="button" class="btn sec" id="cp">نسخ الإيميل</button></section>
+
+<footer><hr><small>© مسبار طويق للابتكار — جدة، السعودية · <a href="privacy.html">سياسة الخصوصية</a> · <a href="about.html">من نحن</a></small></footer>
+
+<div id="vidModal" class="vmodal" role="dialog" aria-modal="true" aria-labelledby="vidTitle" onclick="if(event.target===this)closeVid()">
+  <div class="vbox">
+    <div class="vhead"><strong id="vidTitle">عرض تعريفي</strong><button type="button" id="vidClose" onclick="closeVid()" aria-label="إغلاق">✕</button></div>
+    <video id="vidPlayer" controls preload="none" playsinline style="width:auto;max-width:100%;max-height:75vh;height:auto;aspect-ratio:auto;margin:auto;display:block;border-radius:10px;background:#090d11"></video>
+  </div>
 </div>
 
-<main class="grid">
-  <section class="card" aria-labelledby="flow-title">
-    <h2 id="flow-title">1. تدفّق — توصيات الممر</h2>
-    <div class="btn-group" id="flowButtons"></div>
-    <p class="scenario" id="flowDesc"></p>
-    <div class="road" aria-label="مواقع الحافلات نسبةً لنقطة التفتيش">
-      <div class="road-label">نقطة التفتيش ←</div>
-      <div class="lane" id="lane"></div>
-      <div class="scale"><span>0 كم</span><span>5 كم</span></div>
-    </div>
-    <div class="kpis">
-      <div class="kpi"><span>التوصية</span><strong id="fAction">—</strong></div>
-      <div class="kpi"><span>القاعدة المفعّلة</span><strong id="fRule">—</strong></div>
-      <div class="kpi"><span>الفاصل الموصى به</span><strong id="fHeadway">—</strong></div>
-      <div class="kpi"><span>مسار HOV 2+</span><strong id="fHov">—</strong></div>
-      <div class="kpi"><span>طلبات أولوية الإشارة</span><strong id="fTsp">—</strong></div>
-      <div class="kpi"><span>انبعاثات متجنبة (حد أعلى)</span><strong id="fEsg">—</strong></div>
-    </div>
-    <h3>لماذا هذه التوصية؟</h3>
-    <table class="rules"><thead><tr><th>القاعدة</th><th>تحققت؟</th><th>الدليل</th></tr></thead><tbody id="fRules"></tbody></table>
-    <ul class="notes" id="fNotes"></ul>
-    <details><summary>الرد الكامل (JSON)</summary><pre id="flowJson"></pre></details>
-  </section>
-
-  <section class="card" aria-labelledby="geo-title">
-    <h2 id="geo-title">2. مسبار — إشارة الموقع الجغرافي</h2>
-    <div class="btn-group" id="geoButtons"></div>
-    <p class="scenario" id="geoDesc"></p>
-    <div class="kpis">
-      <div class="kpi"><span>نتيجة الموقع</span><strong id="gResult">—</strong></div>
-      <div class="kpi"><span>القرار</span><strong id="gDecision">—</strong></div>
-      <div class="kpi"><span>أقرب مسافة للحد</span><strong id="gDist">—</strong></div>
-      <div class="kpi"><span>مستوى الثقة بالموقع</span><strong id="gTrust">—</strong></div>
-    </div>
-    <h3>أسباب الإحالة للمراجعة</h3>
-    <ul class="notes" id="gReasons"></ul>
-    <h3>ملاحظات للمراجع البشري</h3>
-    <ul class="notes" id="gNotes"></ul>
-    <p class="fine">لا تُصدر هذه الخدمة حكماً بالامتثال، ولا تتحقق من الهوية أو التصريح. الإحداثيات لا تُخزَّن ولا تُسجَّل.</p>
-    <details><summary>الرد الكامل (JSON)</summary><pre id="geoJson"></pre></details>
-  </section>
-</main>
-
-<div class="error" id="err" hidden></div>
-<footer class="footer">مؤسس المبادرة: حمدي فوزي الديب — جدة، المملكة العربية السعودية — misbartuwaiq@gmail.com</footer>
+<script>
+const r=document.documentElement,tc=document.querySelector('meta[name="theme-color"]');
+function syncThemeColor(t){if(tc)tc.content=t==='dark'?'#0e1419':'#f7f8fa'}
+syncThemeColor(r.dataset.theme);
+document.getElementById('th').onclick=()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;localStorage.setItem('t',n);syncThemeColor(n)};
+document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText('misbartuwaiq@gmail.com');b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ الإيميل',1600)}catch(e){b.textContent='انسخ يدوياً'}};
+let lastFocus=null;
+function openVid(src,title){lastFocus=document.activeElement;const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');document.getElementById('vidTitle').textContent=title;v.src=src;m.classList.add('on');document.body.style.overflow='hidden';document.getElementById('vidClose').focus();v.play().catch(()=>{})}
+function closeVid(){const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');v.pause();v.removeAttribute('src');m.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('vidModal').classList.contains('on'))closeVid()});
+</script>
 </body>
 </html>
