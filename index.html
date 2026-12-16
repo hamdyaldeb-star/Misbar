@@ -127,7 +127,14 @@ img,video{width:100%;height:165px;object-fit:cover;background:#090d11;border-rad
 
 <section id="contact"><h2>تواصل للشراكات والاستثمار</h2>
 <p>نرحب بالتعاون مع الجهات الحكومية والمؤسسات والمستثمرين.</p>
-<a class="btn" href="mailto:misbartuwaiq@gmail.com">misbartuwaiq@gmail.com</a> <button type="button" class="btn sec" id="cp">نسخ الإيميل</button></section>
+<form id="cform" style="margin-top:14px;display:grid;gap:10px;max-width:480px">
+  <input id="cname" placeholder="الاسم" required>
+  <input id="corg" placeholder="الجهة">
+  <textarea id="cmsg" rows="3" placeholder="الرسالة" required></textarea>
+  <button type="submit" class="btn">إرسال الرسالة</button>
+</form>
+
+  <a class="btn" href="mailto:misbartuwaiq@gmail.com">misbartuwaiq@gmail.com</a> <button type="button" class="btn sec" id="cp">نسخ الإيميل</button></section>
 
 <footer><hr><small>© مسبار طويق للابتكار — جدة، السعودية · <a href="privacy.html">سياسة الخصوصية</a> · <a href="about.html">من نحن</a></small></footer>
 
@@ -144,6 +151,7 @@ function syncThemeColor(t){if(tc)tc.content=t==='dark'?'#0e1419':'#f7f8fa'}
 syncThemeColor(r.dataset.theme);
 document.getElementById('th').onclick=()=>{const n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;localStorage.setItem('t',n);syncThemeColor(n)};
 document.getElementById('cp').onclick=async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText('misbartuwaiq@gmail.com');b.textContent='تم النسخ ✓';setTimeout(()=>b.textContent='نسخ الإيميل',1600)}catch(e){b.textContent='انسخ يدوياً'}};
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();const n=cname.value,o=corg.value,m=cmsg.value,to=document.querySelector('#contact a').href;location.href=to+'?subject='+encodeURIComponent('تواصل من الموقع: '+n)+'&body='+encodeURIComponent('الاسم: '+n+'\nالجهة: '+o+'\n\n'+m)};
 let lastFocus=null;
 function openVid(src,title){lastFocus=document.activeElement;const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');document.getElementById('vidTitle').textContent=title;v.src=src;m.classList.add('on');document.body.style.overflow='hidden';document.getElementById('vidClose').focus();v.play().catch(()=>{})}
 function closeVid(){const m=document.getElementById('vidModal'),v=document.getElementById('vidPlayer');v.pause();v.removeAttribute('src');m.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
