@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://github.io">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:description" content="حلول رقمية من جدة: مِيثاق لإدارة حملات الحج، ومِيرة للتموين الذكي.">
+<meta property="og:description" content="حلول رقمية من جدة: مِيثاق لإدارة حملات الحج، ومِيرة للتموين الذكي، ومِداد لإدارة توريد مواد البناء.">
 <script>try{var t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +42,8 @@ h3{font-size:1.05rem;margin:0 0 6px}
 small,.mut{color:var(--mut)}
 img,video{width:100%;height:165px;object-fit:cover;background:#090d11;border-radius:10px;display:block}
 @media(max-width:600px){header,section,footer{padding:10px 14px}.btn{padding:9px 14px;font-size:.9rem}}
-.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}@media(max-width:720px){.dual{grid-template-columns:1fr}}
+.dual{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:14px}
+.pcard.midad{border:1.5px solid var(--pri);box-shadow:0 6px 20px rgba(47,201,138,.12)}
 .pcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .pcard.mira{border:1.5px solid #c9a24b;box-shadow:0 6px 20px rgba(201,162,75,.12)}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -63,7 +64,7 @@ img,video{width:100%;height:165px;object-fit:cover;background:#090d11;border-rad
 </head>
 <body>
 <header><nav><strong>مسبار طويق للابتكار</strong><div>
-<a href="#mithaq">مِيثاق</a><a href="#mira">مِيرة</a><a href="#tadaffuq">تدفّق</a><a href="#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="#contact">تواصل</a>
+<a href="#mithaq">مِيثاق</a><a href="#mira">مِيرة</a><a href="#midad">مِداد</a><a href="#tadaffuq">تدفّق</a><a href="#roadmap">خارطة الطريق</a><a href="about.html">من نحن</a><a href="#contact">تواصل</a>
 <button type="button" class="btn sec" id="th" aria-label="تبديل المظهر">🌓</button></div></nav></header>
 
 <section class="hero">
@@ -97,6 +98,16 @@ img,video{width:100%;height:165px;object-fit:cover;background:#090d11;border-rad
         <a class="btn sec" href="#mira">التفاصيل</a>
       </div>
     </article>
+    <article class="pcard midad">
+      <div class="ctop"><span class="tag beta">Beta • نسخة تجريبية</span><span class="tag">للأعمال وسلاسل الإمداد</span></div>
+      <h2>مِداد — منصة الجملة وسلاسل الإمداد</h2>
+      <p class="mut">منصة تشغيلية تربط محلات مواد البناء بالموردين وأسطول التوصيل؛ لإدارة الطلبات والتسعير المرن والجدولة اللوجستية والربط المحاسبي في دورة واحدة.</p>
+      <div class="cacts" style="margin-top:auto">
+        <a class="btn" href="https://onrender.com" target="_blank" rel="noopener">جرّب مِداد الآن</a>
+        <a class="btn sec" href="#midad">التفاصيل</a>
+      </div>
+    </article>
+
   </div>
   <small class="mut" style="display:block;margin-top:10px">* ملاحظة: قد يستغرق التشغيل الأول للنسخة التجريبية نحو دقيقة لإيقاظ الخادم.</small>
 </section>
